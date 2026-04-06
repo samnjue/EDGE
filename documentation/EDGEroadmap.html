@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>EDGE Roadmap</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --surface2: #1a1a26;
+      --border: #2a2a3a;
+      --accent: #7c5cfc;
+      --accent2: #00e5b4;
+      --accent3: #ff6b35;
+      --accent4: #ffd166;
+      --text: #e8e8f0;
+      --muted: #6b6b8a;
+      --danger: #ff4466;
+      --ph1: #7c5cfc;
+      --ph2: #00e5b4;
+      --ph3: #ff6b35;
+      --ph4: #ffd166;
+      --ph5: #ff4466;
+      --ph6: #a78bfa;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    /* HEADER */
+    .header {
+      padding: 32px 32px 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px
+    }
+
+    .engine-name {
+      font-size: 16px;
+      letter-spacing: 4px;
+      color: var(--muted);
+      text-transform: lowercase;
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 8px
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 30%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      margin-bottom: 6px
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      font-family: 'Space Mono', monospace
+    }
+
+    .stats {
+      display: flex;
+      gap: 25px;
+      margin-top: 16px;
+      flex-wrap: wrap
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 2px
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent2);
+      font-family: 'Space Mono', monospace
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 32px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto
+    }
+
+    .tab {
+      padding: 14px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all .2s;
+      white-space: nowrap;
+      letter-spacing: 1px;
+      text-transform: uppercase
+    }
+
+    .tab.active {
+      color: var(--text);
+      border-bottom-color: var(--accent)
+    }
+
+    .tab:hover:not(.active) {
+      color: var(--text)
+    }
+
+    /* PANELS */
+    .panel {
+      display: none;
+      padding: 24px 32px
+    }
+
+    .panel.active {
+      display: block
+    }
+
+    /* MISSING SYSTEMS — ALERT BANNER */
+    .missing-banner {
+      background: linear-gradient(135deg, rgba(255, 68, 102, .12), rgba(255, 107, 53, .08));
+      border: 1px solid rgba(255, 68, 102, .3);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 24px
+    }
+
+    .missing-title {
+      font-size: 20px;
+      letter-spacing: 3px;
+      color: var(--danger);
+      text-transform: uppercase;
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 12px
+    }
+
+    .missing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 8px
+    }
+
+    .missing-item {
+      background: rgba(255, 68, 102, .06);
+      border: 1px solid rgba(255, 68, 102, .2);
+      border-radius: 6px;
+      padding: 10px 12px
+    }
+
+    .missing-item-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--danger);
+      margin-bottom: 3px
+    }
+
+    .missing-item-desc {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    /* PHASE GRID */
+    .phases {
+      display: flex;
+      flex-direction: column;
+      gap: 16px
+    }
+
+    .phase {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: border-color .2s
+    }
+
+    .phase:hover {
+      border-color: rgba(124, 92, 252, .3)
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 20px;
+      cursor: pointer;
+      background: var(--surface)
+    }
+
+    .phase-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .phase-num {
+      font-size: 12.5px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      width: 60px;
+      flex-shrink: 0
+    }
+
+    .phase-name {
+      font-size: 17px;
+      font-weight: 700;
+      flex: 1
+    }
+
+    .phase-years {
+      font-size: 14px;
+      font-family: 'Space Mono', monospace;
+      color: var(--muted);
+      margin-right: 12px
+    }
+
+    .phase-toggle {
+      font-size: 18px;
+      color: var(--muted);
+      transition: transform .3s;
+      line-height: 1
+    }
+
+    .phase.open .phase-toggle {
+      transform: rotate(90deg)
+    }
+
+    .phase-body {
+      display: none;
+      padding: 0 20px 20px;
+      background: var(--surface)
+    }
+
+    .phase.open .phase-body {
+      display: block
+    }
+
+    /* TIMELINE BAR */
+    .timeline-bar {
+      height: 3px;
+      border-radius: 2px;
+      margin-bottom: 16px;
+      opacity: .6
+    }
+
+    /* SYSTEMS IN PHASE */
+    .sys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px
+    }
+
+    .sys-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      transition: border-color .2s
+    }
+
+    .sys-card:hover {
+      border-color: var(--accent);
+      cursor: pointer
+    }
+
+    .sys-card-cat {
+      font-size: 14px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 4px;
+      opacity: .7
+    }
+
+    .sys-card-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 3px
+    }
+
+    .sys-card-desc {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.4
+    }
+
+    .sys-card-priority {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 12px;
+      font-family: 'Space Mono', monospace;
+      margin-top: 5px;
+      font-weight: 700
+    }
+
+    .p-critical {
+      background: rgba(255, 68, 102, .15);
+      color: var(--danger)
+    }
+
+    .p-high {
+      background: rgba(255, 107, 53, .15);
+      color: var(--accent3)
+    }
+
+    .p-medium {
+      background: rgba(255, 209, 102, .12);
+      color: var(--accent4)
+    }
+
+    .p-low {
+      background: rgba(0, 229, 180, .1);
+      color: var(--accent2)
+    }
+
+    /* MILESTONE */
+    .milestones {
+      margin-top: 12px
+    }
+
+    .milestones-title {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 8px
+    }
+
+    .milestone-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px
+    }
+
+    .milestone {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 17px;
+      color: var(--muted)
+    }
+
+    .milestone::before {
+      content: "◆";
+      font-size: 7px;
+      color: var(--accent2);
+      margin-top: 8px;
+      flex-shrink: 0
+    }
+
+    /* RISKS */
+    .risks {
+      background: rgba(255, 107, 53, .06);
+      border: 1px solid rgba(255, 107, 53, .2);
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px
+    }
+
+    .risks-title {
+      font-size: 14px;
+      letter-spacing: 2px;
+      color: var(--accent3);
+      text-transform: uppercase;
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 6px
+    }
+
+    .risk-item {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      padding-left: 12px;
+      position: relative
+    }
+
+    .risk-item::before {
+      content: "!";
+      position: absolute;
+      left: 0;
+      color: var(--accent3);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* ART STYLES PANEL */
+    .art-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px
+    }
+
+    .art-card {
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, border-color .2s
+    }
+
+    .art-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 92, 252, .4)
+    }
+
+    .art-name {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 10px 0 4px
+    }
+
+    .art-tag {
+      font-size: 13px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-family: 'Space Mono', monospace;
+      opacity: .6
+    }
+
+    .art-desc {
+      font-size: 18px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin: 8px 0
+    }
+
+    .art-systems {
+      font-size: 14px;
+      color: var(--accent2);
+      margin-top: 8px;
+    }
+
+    .art-systems span {
+      display: inline-block;
+      background: rgba(0, 229, 180, .08);
+      border: 1px solid rgba(0, 229, 180, .2);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin: 2px 2px 2px 0;
+      font-family: 'Space Mono', monospace
+    }
+
+    /* FUTUREPROOFING PANEL */
+    .future-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 14px
+    }
+
+    .future-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color .2s
+    }
+
+    .future-card:hover {
+      border-color: var(--accent)
+    }
+
+    .future-horizon {
+      font-size: 12.5px;
+      letter-spacing: 3px;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-family: 'Space Mono', monospace;
+      margin-bottom: 6px
+    }
+
+    .future-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px
+    }
+
+    .future-desc {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.6
+    }
+
+    /* TEAM PANEL */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px
+    }
+
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px
+    }
+
+    .team-phase-badge {
+      font-size: 13px;
+      letter-spacing: 2px;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      opacity: .7
+    }
+
+    .team-role {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px
+    }
+
+    .team-count {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent2);
+      font-family: 'Space Mono', monospace
+    }
+
+    .team-note {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4
+    }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 2px
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <div class="engine-name"></div>
+    <div class="title">EXTREME DIGITAL GAME ENGINE</div>
+    <div class="subtitle"></div>
+    <div class="stats">
+      <div class="stat"><span class="stat-val">6</span><span class="stat-label">Phases</span></div>
+      <div class="stat"><span class="stat-val">10–14</span><span class="stat-label">Years est.</span></div>
+      <div class="stat"><span class="stat-val">132+</span><span class="stat-label">Subsystems</span></div>
+      <div class="stat"><span class="stat-val">7</span><span class="stat-label">Art styles</span></div>
+      <div class="stat"><span class="stat-val">8</span><span class="stat-label">Target platforms</span></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('roadmap')">Roadmap</div>
+    <div class="tab" onclick="switchTab('artstyles')">Art styles</div>
+    <div class="tab" onclick="switchTab('future')">Futureproofing</div>
+    <div class="tab" onclick="switchTab('team')">Team & resourcing</div>
+  </div>
+
+  <!-- ═══════════ ROADMAP ═══════════ -->
+  <div id="panel-roadmap" class="panel active">
+    <div class="phases">
+
+      <!-- PHASE 1 -->
+      <div class="phase" id="ph1">
+        <div class="phase-header" onclick="togglePhase('ph1')">
+          <div class="phase-dot" style="background:var(--ph1)"></div>
+          <div class="phase-num">Phase 01</div>
+          <div class="phase-name">Foundation & Core Runtime</div>
+          <div class="phase-years">Years 1–2</div>
+          <div class="phase-toggle">▶</div>
+        </div>
+        <div class="phase-body">
+          <div class="timeline-bar" style="background:linear-gradient(90deg,var(--ph1),transparent)"></div>
+          <div class="sys-grid">
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a custom memory allocator for a game engine from scratch?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Foundation</div>
+              <div class="sys-card-name">Memory allocators</div>
+              <div class="sys-card-desc">Arena, pool, stack, TLSF. Zero OS allocs per frame. GPU memory manager.</div>
+              <span class="sys-card-priority p-critical">CRITICAL — build first</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a fiber-based job system with work stealing for a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Foundation</div>
+              <div class="sys-card-name">Job system</div>
+              <div class="sys-card-desc">Fiber-based, work-stealing, lock-free queues, dependency graph.</div>
+              <span class="sys-card-priority p-critical">CRITICAL — build first</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('What SIMD math library do I need for a game engine — vectors, matrices, quaternions?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Foundation</div>
+              <div class="sys-card-name">Math / SIMD</div>
+              <div class="sys-card-desc">Vec, mat, quat — SSE/AVX. Splines, SDF, curves. 4–8 floats/instr.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a platform HAL for Windows, Linux, macOS, PS5 and Xbox?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Foundation</div>
+              <div class="sys-card-name">Platform HAL</div>
+              <div class="sys-card-desc">OS/windowing, storage/NVMe, DirectStorage, input, threading/affinity.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a Vulkan and DX12 abstraction layer for a game engine renderer?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Renderer</div>
+              <div class="sys-card-name">GPU abstraction</div>
+              <div class="sys-card-desc">Vulkan/DX12/Metal backend. Framegraph. Command buffer recording.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a basic PBR renderer with shadow maps from scratch?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Renderer</div>
+              <div class="sys-card-name">Basic PBR + shadows</div>
+              <div class="sys-card-desc">Physically-based shading, shadow maps, basic post-processing pipeline.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I design an ECS with flat data arrays and cache-coherent layout?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">ECS</div>
+              <div class="sys-card-name">ECS core</div>
+              <div class="sys-card-desc">Flat arrays, archetype queries, cache-coherent layout, parallel dispatch.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a basic rigid body physics engine with BVH broadphase?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Physics</div>
+              <div class="sys-card-name">Rigid body / BVH</div>
+              <div class="sys-card-desc">Collision detection, BVH broadphase, constraint solver.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a basic asset pipeline with CI for a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Pipeline</div>
+              <div class="sys-card-name">Asset pipeline v1</div>
+              <div class="sys-card-desc">Import, LOD gen, compression, shader compile, content DB. CI integration.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build an in-engine profiler with GPU timestamp queries?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Dev tools</div>
+              <div class="sys-card-name">Frame profiler</div>
+              <div class="sys-card-desc">CPU/GPU timestamps, Tracy integration, live debug console.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a RenderDoc-style GPU debug and frame capture layer in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Dev tools</div>
+              <div class="sys-card-name">Render debug layer</div>
+              <div class="sys-card-desc">Frame capture, GPU debugger integration, overdraw visualisation, draw call
+                inspector. Essential for finding renderer bugs early.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build an input action remapping system with combo detection and accessibility remapping?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Foundation</div>
+              <div class="sys-card-name">Input / action remapping</div>
+              <div class="sys-card-desc">Action map layer, rebinding UI, combo detection, accessibility remapping. Sits
+                above raw device HAL.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a Lua scripting VM sandbox for gameplay logic and modding in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph1)">Foundation</div>
+              <div class="sys-card-name">Scripting VM / sandbox</div>
+              <div class="sys-card-desc">Lua/scripting VM, sandboxed execution, hot-reload, bindings to engine API.
+                Critical for rapid iteration and modding.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+          </div>
+          <div class="milestones">
+            <div class="milestones-title">Milestones</div>
+            <div class="milestone-list">
+              <div class="milestone">Month 6: Triangle on screen via Vulkan/DX12/Metal — custom allocators running</div>
+              <div class="milestone">Month 12: PBR scene with physics, ECS, 60fps on target hardware</div>
+              <div class="milestone">Month 18: Asset pipeline CI live, shader hot-reload working</div>
+              <div class="milestone">Month 24: Stress test — 10,000 ECS entities, stable frame budget, no OS allocs
+              </div>
+            </div>
+          </div>
+          <div class="risks">
+            <div class="risks-title">Risks</div>
+            <div class="risk-item">ECS design decisions made here are extremely costly to reverse later</div>
+            <div class="risk-item">Platform HAL scope creep — console SDK access requires certification agreements</div>
+            <div class="risk-item">Do not start editor tooling until foundation is stable</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase" id="ph2">
+        <div class="phase-header" onclick="togglePhase('ph2')">
+          <div class="phase-dot" style="background:var(--ph2)"></div>
+          <div class="phase-num">Phase 02</div>
+          <div class="phase-name">Renderer, Audio & World Systems</div>
+          <div class="phase-years">Years 2–4</div>
+          <div class="phase-toggle">▶</div>
+        </div>
+        <div class="phase-body">
+          <div class="timeline-bar" style="background:linear-gradient(90deg,var(--ph2),transparent)"></div>
+          <div class="sys-grid">
+            <div class="sys-card"
+              onclick="sendPrompt('How do I implement global illumination and ray tracing in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Renderer</div>
+              <div class="sys-card-name">Global illumination + RT</div>
+              <div class="sys-card-desc">Lumen-style GI, ray tracing, temporal upscaling (DLSS/FSR/MetalFX style).</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card" onclick="sendPrompt('How does adaptive quality scaling work in a game renderer?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Renderer</div>
+              <div class="sys-card-name">Adaptive quality scaling</div>
+              <div class="sys-card-desc">Dynamic resolution, LOD budget, frame-time feedback loop. Style switcher.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a render pipeline that supports multiple art styles — photorealistic and stylized?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Renderer</div>
+              <div class="sys-card-name">Style render pipeline</div>
+              <div class="sys-card-desc">Cel shading, outline pass, ink hatching, halftone, tonemapper variants per
+                style.</div>
+              <span class="sys-card-priority p-critical">CRITICAL for multi-style</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does 3D spatial audio with Ambisonics and occlusion work in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Audio</div>
+              <div class="sys-card-name">3D spatial audio</div>
+              <div class="sys-card-desc">Ambisonics, HRTF, occlusion/reverb, DSP pipeline, mix bus, streaming decode.
+              </div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card" onclick="sendPrompt('How does procedural music generation work in a game?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Audio</div>
+              <div class="sys-card-name">Procedural music</div>
+              <div class="sys-card-desc">Adaptive stems, tension/mood tracking, seamless transitions, stingers.</div>
+              <span class="sys-card-priority p-medium">MEDIUM</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does cell-based world streaming work for open world games?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">World</div>
+              <div class="sys-card-name">World streaming v1</div>
+              <div class="sys-card-desc">Cell-based loading, async I/O, LOD management, pop-in prevention, interior
+                portals.</div>
+              <span class="sys-card-priority p-critical">CRITICAL for open world</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does virtual texturing work in a large open world game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">World</div>
+              <div class="sys-card-name">Virtual texturing</div>
+              <div class="sys-card-desc">Sparse virtual textures, feedback buffer, mip streaming, hitching mitigation.
+              </div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build vehicle simulation physics for a racing or open world game?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Physics</div>
+              <div class="sys-card-name">Vehicle + advanced physics</div>
+              <div class="sys-card-desc">Vehicle sim, soft body, cloth sim, fluid/water, destruction pipeline.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a VFX and GPU particle system for a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">VFX</div>
+              <div class="sys-card-name">VFX / GPU particles</div>
+              <div class="sys-card-desc">GPU simulation, Niagara-style node graph, vector fields, spawn rules.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does UDP transport with rollback netcode work for multiplayer games?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Network</div>
+              <div class="sys-card-name">Network + replay</div>
+              <div class="sys-card-desc">UDP transport, rollback netcode, state sync/delta, replay recorder, anti-cheat
+                hooks.</div>
+              <span class="sys-card-priority p-medium">MEDIUM</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a shader permutation and variant cache system for a multi-style game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Renderer</div>
+              <div class="sys-card-name">Shader permutation system</div>
+              <div class="sys-card-desc">Permutation cache, async compile pipeline, platform cross-compilation, variant
+                pruning. Without this, multi-style load times are catastrophic.</div>
+              <span class="sys-card-priority p-critical">CRITICAL for multi-style</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does occlusion culling work in a AAA game engine — HZB, software rasteriser, portal culling?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Renderer</div>
+              <div class="sys-card-name">Occlusion culling</div>
+              <div class="sys-card-desc">Hierarchical Z-buffer (HZB), software rasteriser occlusion, portal culling for
+                interiors. Standalone system feeding the render queue.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a physically-based atmosphere and volumetric cloud system in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Renderer</div>
+              <div class="sys-card-name">Atmosphere + volumetric clouds</div>
+              <div class="sys-card-desc">Hillaire-model sky, volumetric clouds, god rays, aerial perspective, dynamic
+                fog. Standard AAA expectation.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build an FFT ocean and water rendering system for a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph2)">Renderer</div>
+              <div class="sys-card-name">Water / ocean rendering</div>
+              <div class="sys-card-desc">FFT-based ocean, buoyancy simulation, shoreline interaction, subsurface
+                scattering. Separate from physics fluid sim — dedicated render feature.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+          </div>
+          <div class="milestones">
+            <div class="milestones-title">Milestones</div>
+            <div class="milestone-list">
+              <div class="milestone">Year 2.5: Photorealistic outdoor scene — GI, RT reflections, streaming terrain
+              </div>
+              <div class="milestone">Year 3: First stylized art style pipeline working (cel shading / Spider-Verse
+                style)</div>
+              <div class="milestone">Year 3.5: Full audio pipeline — 3D spatial, procedural music, lip sync driver</div>
+              <div class="milestone">Year 4: Open world stress test — 4km² terrain streaming at 60fps, no hitching</div>
+            </div>
+          </div>
+          <div class="risks">
+            <div class="risks-title">Risks</div>
+            <div class="risk-item">GI + RT is the single hardest renderer feature — budget 12 months minimum</div>
+            <div class="risk-item">Style render pipeline must be designed as a first-class concept, not bolted on later
+            </div>
+            <div class="risk-item">World streaming bugs compound — test with maximum entity counts early</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase" id="ph3">
+        <div class="phase-header" onclick="togglePhase('ph3')">
+          <div class="phase-dot" style="background:var(--ph3)"></div>
+          <div class="phase-num">Phase 03</div>
+          <div class="phase-name">Animation, AI & Character Systems</div>
+          <div class="phase-years">Years 3–6</div>
+          <div class="phase-toggle">▶</div>
+        </div>
+        <div class="phase-body">
+          <div class="timeline-bar" style="background:linear-gradient(90deg,var(--ph3),transparent)"></div>
+          <div class="sys-grid">
+            <div class="sys-card"
+              onclick="sendPrompt('How do blend trees and animation state machines work in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">Animation</div>
+              <div class="sys-card-name">Blend trees + state graph</div>
+              <div class="sys-card-desc">Layered blending, masked layers, 1D/2D blend spaces, state machine preview.
+              </div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does inverse kinematics work in a character animation system?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">Animation</div>
+              <div class="sys-card-name">Inverse kinematics</div>
+              <div class="sys-card-desc">FABRIK/CCD solvers, foot planting, eye/look-at IK, hand IK for weapons.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does motion matching work and why does it make characters look better than traditional animation?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">Animation</div>
+              <div class="sys-card-name">Motion matching</div>
+              <div class="sys-card-desc">Mocap DB search, trajectory matching, pose cost function, KD-tree lookup.</div>
+              <span class="sys-card-priority p-critical">CRITICAL — GTA6-level feel</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does facial animation and blend shapes work for realistic characters?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">Animation</div>
+              <div class="sys-card-name">Facial + blend shapes</div>
+              <div class="sys-card-desc">FACS-based blend shapes, jaw/eye driven by audio, procedural breathing.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does cloth simulation driven by animation work in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">Animation</div>
+              <div class="sys-card-name">Cloth sim + ragdoll</div>
+              <div class="sys-card-desc">Physics-driven cloth, ragdoll/animation blending, secondary motion.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does GOAP and behavior trees work for NPC AI in an open world game?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">AI</div>
+              <div class="sys-card-name">GOAP / behavior trees</div>
+              <div class="sys-card-desc">Goal-oriented planning, behavior tree execution, utility scoring.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does NPC perception work — sight, hearing, memory in a game AI system?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">AI</div>
+              <div class="sys-card-name">Perception + memory</div>
+              <div class="sys-card-desc">Vision cones, hearing radius, memory events, emotion state model.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does crowd simulation and traffic AI work in an open world game?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">AI</div>
+              <div class="sys-card-name">Crowd + traffic AI</div>
+              <div class="sys-card-desc">Formation movement, crowd flow, traffic simulation, schedule system.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does pathfinding work at scale in an open world game — navmesh, hierarchical?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">AI</div>
+              <div class="sys-card-name">Pathfinding at scale</div>
+              <div class="sys-card-desc">Navmesh gen, hierarchical A*, dynamic obstacles, crowd avoidance (RVO).</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does mocap import and retargeting work in a game engine animation pipeline?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">Tools</div>
+              <div class="sys-card-name">Mocap import / retarget</div>
+              <div class="sys-card-desc">BVH/FBX import, skeleton retargeting, pose library, keyframe timeline.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does animation compression work for a 10,000 clip mocap database — ACL, curve quantisation?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">Animation</div>
+              <div class="sys-card-name">Animation compression</div>
+              <div class="sys-card-desc">Curve quantisation, ACL (Animation Compression Library) integration, streaming
+                decompression. A 10,000-clip DB is gigabytes uncompressed.</div>
+              <span class="sys-card-priority p-critical">CRITICAL — required with motion matching</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a runtime navmesh generation system for large open worlds using Recast/Detour?')">
+              <div class="sys-card-cat" style="color:var(--ph3)">AI</div>
+              <div class="sys-card-name">Navmesh generation</div>
+              <div class="sys-card-desc">Recast/Detour-style runtime navmesh build, streaming navmesh for open worlds,
+                dynamic obstacle carving, off-mesh links.</div>
+              <span class="sys-card-priority p-critical">CRITICAL — pathfinding depends on this</span>
+            </div>
+          </div>
+          <div class="milestones">
+            <div class="milestones-title">Milestones</div>
+            <div class="milestone-list">
+              <div class="milestone">Year 4: Character walks, runs, jumps — blend trees, foot IK, cloth working</div>
+              <div class="milestone">Year 5: Motion matching from 10,000-clip mocap database, natural transitions</div>
+              <div class="milestone">Year 5.5: NPC city — schedules, perception, GOAP decisions, crowd at 1000+ agents
+              </div>
+              <div class="milestone">Year 6: Full facial pipeline — lipsync from audio, FACS blend shapes, procedural
+                breath</div>
+            </div>
+          </div>
+          <div class="risks">
+            <div class="risks-title">Risks</div>
+            <div class="risk-item">Motion matching requires a massive high-quality mocap dataset — budget separately
+            </div>
+            <div class="risk-item">GOAP and behavior trees balloon in complexity — define scope hard boundaries</div>
+            <div class="risk-item">Pathfinding at open-world scale is a research problem — evaluate Recast/Detour first
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase" id="ph4">
+        <div class="phase-header" onclick="togglePhase('ph4')">
+          <div class="phase-dot" style="background:var(--ph4)"></div>
+          <div class="phase-num">Phase 04</div>
+          <div class="phase-name">Content Creation Suite & Editor</div>
+          <div class="phase-years">Years 4–7</div>
+          <div class="phase-toggle">▶</div>
+        </div>
+        <div class="phase-body">
+          <div class="timeline-bar" style="background:linear-gradient(90deg,var(--ph4),transparent)"></div>
+          <div class="sys-grid">
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a 3D modeller with polygon mesh editing and subdivision surfaces inside a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">3D Modeller</div>
+              <div class="sys-card-name">Mesh editor</div>
+              <div class="sys-card-desc">Polygon edit, subdivision surfaces, sculpting brushes, UV unwrapping, retopo,
+                boolean ops.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a node-based PBR material editor with GLSL/HLSL codegen?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Material editor</div>
+              <div class="sys-card-name">Material / shader editor</div>
+              <div class="sys-card-desc">Node graph (PBR), GLSL/HLSL codegen, live preview, texture paint, decal
+                authoring, hot-reload.</div>
+              <span class="sys-card-priority p-critical">CRITICAL for multi-style</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build procedural terrain generation with biome and foliage tools?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Procedural gen</div>
+              <div class="sys-card-name">Terrain + biome gen</div>
+              <div class="sys-card-desc">Terrain sculpt, biome/foliage, city block gen, road/river splines, noise/SDF,
+                scatter.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a rig and animation editor inside a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Rig & Anim</div>
+              <div class="sys-card-name">Rig + anim editor</div>
+              <div class="sys-card-desc">Skeleton builder, weight painting, keyframe timeline, blend shape edit, anim
+                state preview.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does multi-artist live scene authoring work in a game engine world editor?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">World editor</div>
+              <div class="sys-card-name">Live scene authoring</div>
+              <div class="sys-card-desc">Multi-artist sessions, object placement, traffic flow paint, live preview.
+              </div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does a cinematic timeline and dialogue branching editor work in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Narrative tools</div>
+              <div class="sys-card-name">Narrative editor</div>
+              <div class="sys-card-desc">Timeline, dialogue branching, cutscenes, localization strings, subtitle
+                authoring.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does asset versioning and a content database work in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Pipeline</div>
+              <div class="sys-card-name">Asset versioning + DB</div>
+              <div class="sys-card-desc">Git-LFS style, content-addressable store, dependency graph, diff/merge for
+                binary assets.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does a replay and demo recording system work in a game engine?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Dev tools</div>
+              <div class="sys-card-name">Replay / demo system</div>
+              <div class="sys-card-desc">Input + state record, deterministic replay, cinematic camera, profiler overlay.
+              </div>
+              <span class="sys-card-priority p-medium">MEDIUM</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does automatic lightmap UV generation work in a game engine asset pipeline?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Pipeline</div>
+              <div class="sys-card-name">Lightmap UV generation</div>
+              <div class="sys-card-desc">Auto-generated lightmap UVs with no overlaps, seam minimisation, packing
+                optimisation. Required step before baked lighting — currently missing from the pipeline.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a localization runtime system with RTL support and per-language font atlases?')">
+              <div class="sys-card-cat" style="color:var(--ph4)">Narrative tools</div>
+              <div class="sys-card-name">Localization runtime</div>
+              <div class="sys-card-desc">Font atlas per language, RTL support (Arabic/Hebrew), pluralisation rules,
+                string hot-swap. Completes the localization pipeline started in the narrative editor.</div>
+              <span class="sys-card-priority p-high">HIGH</span>
+            </div>
+          </div>
+          <div class="milestones">
+            <div class="milestones-title">Milestones</div>
+            <div class="milestone-list">
+              <div class="milestone">Year 5: Material editor live — node graph generates valid GLSL/HLSL, hot-reload
+                working</div>
+              <div class="milestone">Year 6: Full world editor — multi-artist session, procedural terrain, biome paint
+              </div>
+              <div class="milestone">Year 6.5: Narrative editor — branching dialogue, cutscene timeline, lipsync preview
+              </div>
+              <div class="milestone">Year 7: Complete zero-import pipeline — model to shipping game without leaving
+                editor</div>
+            </div>
+          </div>
+          <div class="risks">
+            <div class="risks-title">Risks</div>
+            <div class="risk-item">Building a 3D modeller is a multi-year project on its own — scope carefully vs.
+              Blender import</div>
+            <div class="risk-item">Multi-artist live session requires conflict resolution — treat as a distributed
+              systems problem</div>
+            <div class="risk-item">Procedural city gen is research-level — evaluate Houdini procedural patterns first
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 5 -->
+      <div class="phase" id="ph5">
+        <div class="phase-header" onclick="togglePhase('ph5')">
+          <div class="phase-dot" style="background:var(--ph5)"></div>
+          <div class="phase-num">Phase 05</div>
+          <div class="phase-name">AI Runtime, Dynamic Narrative & LLM Integration</div>
+          <div class="phase-years">Years 5–9</div>
+          <div class="phase-toggle">▶</div>
+        </div>
+        <div class="phase-body">
+          <div class="timeline-bar" style="background:linear-gradient(90deg,var(--ph5),transparent)"></div>
+          <div class="sys-grid">
+            <div class="sys-card"
+              onclick="sendPrompt('How do I integrate a local LLM like llama.cpp into a real-time game engine for NPC dialogue?')">
+              <div class="sys-card-cat" style="color:var(--ph5)">LLM Engine</div>
+              <div class="sys-card-name">LLM inference engine</div>
+              <div class="sys-card-desc">Local GGUF model or cloud API gateway. Streaming tokens, context mgmt, prompt
+                templating, response cache.</div>
+              <span class="sys-card-priority p-critical">CRITICAL — novel territory</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build a vector database NPC memory system for a game?')">
+              <div class="sys-card-cat" style="color:var(--ph5)">World State</div>
+              <div class="sys-card-name">NPC memory + world state</div>
+              <div class="sys-card-desc">NPC memory store, player history log, relationship graph, mood state, vector DB
+                retrieval.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How does an AI story director system work for dynamically generating quests and narrative?')">
+              <div class="sys-card-cat" style="color:var(--ph5)">Story Director</div>
+              <div class="sys-card-name">AI story director</div>
+              <div class="sys-card-desc">Dynamic quest gen, consequence tracking, world mutation, tone/pacing control,
+                adaptive difficulty.</div>
+              <span class="sys-card-priority p-critical">CRITICAL</span>
+            </div>
+            <div class="sys-card"
+              onclick="sendPrompt('How do I build real-time TTS with lipsync driven by LLM output for game characters?')">
+              <div class="sys-card-cat" style="color:var(--ph5)">Audio AI</div>
+              <div class="sys-card-name">TTS + real-time lipsync</div>
+              <div class="sys-card-desc">Streaming TTS from LLM tokens, phoneme extraction, jaw/viseme driver, < 400ms
+                  latency target.</div>
+                  <span class="sys-card-priority p-critical">CRITICAL — hardest latency problem</span>
+              </div>
+              <div class="sys-card"
+                onclick="sendPrompt('How do I build a context window compression system for long NPC conversations?')">
+                <div class="sys-card-cat" style="color:var(--ph5)">LLM Engine</div>
+                <div class="sys-card-name">Context compression</div>
+                <div class="sys-card-desc">Rolling summary, memory importance scoring, vector retrieval, persona
+                  injection.</div>
+                <span class="sys-card-priority p-high">HIGH</span>
+              </div>
+              <div class="sys-card"
+                onclick="sendPrompt('How do I save and restore LLM context and NPC memory state in a game save system?')">
+                <div class="sys-card-cat" style="color:var(--ph5)">Save</div>
+                <div class="sys-card-name">AI context snapshot</div>
+                <div class="sys-card-desc">Serialize NPC memory, story arc state, relationship graph to save file. Cloud
+                  sync.</div>
+                <span class="sys-card-priority p-high">HIGH</span>
+              </div>
+              <div class="sys-card"
+                onclick="sendPrompt('How do I build a content moderation filter for AI-generated game dialogue?')">
+                <div class="sys-card-cat" style="color:var(--ph5)">Safety</div>
+                <div class="sys-card-name">Output moderation</div>
+                <div class="sys-card-desc">Real-time filter, persona constraints, hard-stop rules, audit log, age-gated
+                  mode switching.</div>
+                <span class="sys-card-priority p-critical">CRITICAL for distribution</span>
+              </div>
+              <div class="sys-card"
+                onclick="sendPrompt('How do I model player behavior to adapt game difficulty and narrative in real time?')">
+                <div class="sys-card-cat" style="color:var(--ph5)">Player model</div>
+                <div class="sys-card-name">Player modelling</div>
+                <div class="sys-card-desc">Skill tracking, play style classification, frustration detection, adaptive
+                  difficulty.</div>
+                <span class="sys-card-priority p-medium">MEDIUM</span>
+              </div>
+            </div>
+            <div class="milestones">
+              <div class="milestones-title">Milestones</div>
+              <div class="milestone-list">
+                <div class="milestone">Year 6: LLM NPC responds in < 800ms, remembers last 10 conversations</div>
+                    <div class="milestone">Year 7: Story director generates side quests dynamically — world mutates from
+                      choices</div>
+                    <div class="milestone">Year 8: Full TTS + lipsync pipeline — < 400ms end-to-end from text to
+                        animated face</div>
+                        <div class="milestone">Year 9: Long-session NPC memory stable across 100+ hour playthroughs
+                        </div>
+                    </div>
+                </div>
+                <div class="risks">
+                  <div class="risks-title">Risks</div>
+                  <div class="risk-item">LLM hardware requirements will evolve — design inference layer as a swappable
+                    module</div>
+                  <div class="risk-item">TTS latency under 400ms is an unsolved problem at current quality levels — plan
+                    fallbacks</div>
+                  <div class="risk-item">Narrative consistency at scale requires extensive authored "bible" constraints
+                    per character</div>
+                  <div class="risk-item">Adult content distribution requires custom storefronts and payment processing —
+                    plan early</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PHASE 6 -->
+            <div class="phase" id="ph6">
+              <div class="phase-header" onclick="togglePhase('ph6')">
+                <div class="phase-dot" style="background:var(--ph6)"></div>
+                <div class="phase-num">Phase 06</div>
+                <div class="phase-name">Platform, Services, Safety & Shipping</div>
+                <div class="phase-years">Years 7–10+</div>
+                <div class="phase-toggle">▶</div>
+              </div>
+              <div class="phase-body">
+                <div class="timeline-bar" style="background:linear-gradient(90deg,var(--ph6),transparent)"></div>
+                <div class="sys-grid">
+                  <div class="sys-card"
+                    onclick="sendPrompt('What does Sony and Microsoft platform certification require for a game engine?')">
+                    <div class="sys-card-cat" style="color:var(--ph6)">Platform</div>
+                    <div class="sys-card-name">Console cert compliance</div>
+                    <div class="sys-card-desc">PS5/Xbox cert, mobile stores, DRM, age gating, adaptive perf scaling per
+                      platform.</div>
+                    <span class="sys-card-priority p-critical">CRITICAL</span>
+                  </div>
+                  <div class="sys-card"
+                    onclick="sendPrompt('What does GDPR and COPPA compliance require for a game with user accounts and AI systems?')">
+                    <div class="sys-card-cat" style="color:var(--ph6)">Safety</div>
+                    <div class="sys-card-name">GDPR / COPPA / legal</div>
+                    <div class="sys-card-desc">Data residency, right to erasure, consent flows, under-18 protections,
+                      audit logging.</div>
+                    <span class="sys-card-priority p-critical">CRITICAL</span>
+                  </div>
+                  <div class="sys-card"
+                    onclick="sendPrompt('How do I build an accessibility system for a game — subtitles, color blind modes, haptic remapping?')">
+                    <div class="sys-card-cat" style="color:var(--ph6)">Accessibility</div>
+                    <div class="sys-card-name">Accessibility layer</div>
+                    <div class="sys-card-desc">Subtitle/narration, color blind modes, haptic remapping, motor
+                      accessibility options.</div>
+                    <span class="sys-card-priority p-high">HIGH</span>
+                  </div>
+                  <div class="sys-card"
+                    onclick="sendPrompt('What does a game telemetry and crash reporting pipeline need?')">
+                    <div class="sys-card-cat" style="color:var(--ph6)">Services</div>
+                    <div class="sys-card-name">Telemetry + crash reports</div>
+                    <div class="sys-card-desc">Crash reporting, analytics dashboard, CDN/patch delivery, economy/IAP,
+                      leaderboards.</div>
+                    <span class="sys-card-priority p-high">HIGH</span>
+                  </div>
+                  <div class="sys-card"
+                    onclick="sendPrompt('How does mobile and web game porting work from a PC/console engine?')">
+                    <div class="sys-card-cat" style="color:var(--ph6)">Platform</div>
+                    <div class="sys-card-name">Mobile + web targets</div>
+                    <div class="sys-card-desc">Android/iOS builds, WebGPU/WASM target, adaptive quality, touch input.
+                    </div>
+                    <span class="sys-card-priority p-medium">MEDIUM</span>
+                  </div>
+                  <div class="sys-card"
+                    onclick="sendPrompt('How do I build an anti-cheat system for a multiplayer game?')">
+                    <div class="sys-card-cat" style="color:var(--ph6)">Services</div>
+                    <div class="sys-card-name">Anti-cheat + auth</div>
+                    <div class="sys-card-desc">Server-authoritative validation, memory scanning hooks, account auth,
+                      matchmaking.</div>
+                    <span class="sys-card-priority p-medium">MEDIUM</span>
+                  </div>
+                  <div class="sys-card"
+                    onclick="sendPrompt('How do I build a deferred decal and persistent wound system for a combat game?')">
+                    <div class="sys-card-cat" style="color:var(--ph6)">Renderer</div>
+                    <div class="sys-card-name">Decal + wound system</div>
+                    <div class="sys-card-desc">Projected decals, deferred decal pass, persistent surface wounds,
+                      blood/scorch marks, decal atlas management. Required for any combat or mature game.</div>
+                    <span class="sys-card-priority p-high">HIGH</span>
+                  </div>
+                </div>
+                <div class="milestones">
+                  <div class="milestones-title">Milestones</div>
+                  <div class="milestone-list">
+                    <div class="milestone">Year 8: First game ships on PC — full telemetry, crash reporting, patch
+                      delivery live</div>
+                    <div class="milestone">Year 9: Console certification achieved for PS5 and Xbox Series</div>
+                    <div class="milestone">Year 10: Full accessibility suite — meets CVAA and platform accessibility
+                      requirements</div>
+                    <div class="milestone">Year 10+: Third-party developers licensed to build on Edge Engine</div>
+                  </div>
+                </div>
+                <div class="risks">
+                  <div class="risks-title">Risks</div>
+                  <div class="risk-item">Console cert is a 6–18 month process per platform — start relationships with
+                    Sony/MS early</div>
+                  <div class="risk-item">GDPR + adult content is a legal minefield — retain specialized legal counsel
+                  </div>
+                  <div class="risk-item">Mobile GPU limitations may require a full separate low-end render path</div>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /phases -->
+        </div><!-- /panel-roadmap -->
+
+        <!-- ═══════════ ART STYLES ═══════════ -->
+        <div id="panel-artstyles" class="panel">
+          <div class="art-grid">
+            <div class="art-card" style="background:linear-gradient(135deg,#0d1117,#131b26)"
+              onclick="sendPrompt('How do I build a photorealistic renderer pipeline for a AAA game engine?')">
+              <div class="art-card-accent" style="background:linear-gradient(90deg,#3b8bd4,#00e5b4)"></div>
+              <div class="art-tag">Style 01</div>
+              <div class="art-name">Photorealistic</div>
+              <div class="art-desc">GTA 6, RDR2, The Last of Us. Full PBR, ray-traced GI, subsurface scattering skin,
+                volumetric atmosphere, film grain, chromatic aberration.</div>
+              <div class="art-systems"><span>Ray tracing</span><span>Volumetric GI</span><span>SSS skin</span><span>Film
+                  tonemapper</span><span>Temporal AA</span></div>
+            </div>
+            <div class="art-card" style="background:linear-gradient(135deg,#0f0d1a,#1a1226)"
+              onclick="sendPrompt('How do I build a Spider-Verse style into-the-spider-verse comic book render pipeline in a game engine?')">
+              <div class="art-card-accent" style="background:linear-gradient(90deg,#ff6b35,#ffd166)"></div>
+              <div class="art-tag">Style 02</div>
+              <div class="art-name">Animated Cinema (Spider-Verse)</div>
+              <div class="art-desc">The defining innovation: frames intentionally run at variable rates (8/12/24fps per
+                character layer), Ben-Day dot halftone overlay, ink outline pass, offset RGB fringe, hand-lettered
+                onomatopoeia, motion smear frames replacing motion blur.</div>
+              <div class="art-systems"><span>Outline pass</span><span>Halftone post</span><span>Per-frame
+                  rate</span><span>Smear frames</span><span>Dot overlay</span></div>
+            </div>
+            <div class="art-card" style="background:linear-gradient(135deg,#0d1a12,#0f2016)"
+              onclick="sendPrompt('How do I build a Studio Ghibli style cel shading render pipeline in a game engine?')">
+              <div class="art-card-accent" style="background:linear-gradient(90deg,#3a7d44,#a8d8a8)"></div>
+              <div class="art-tag">Style 03</div>
+              <div class="art-name">Painterly / Ghibli</div>
+              <div class="art-desc">Soft two-tone cel shading, watercolour edge diffusion, hand-painted texture atlases,
+                warm bounce light, no specular highlights, ink outline varies with distance.</div>
+              <div class="art-systems"><span>Cel shading</span><span>Edge blur</span><span>Painted
+                  normals</span><span>Soft shadows</span></div>
+            </div>
+            <div class="art-card" style="background:linear-gradient(135deg,#1a0d0d,#261212)"
+              onclick="sendPrompt('How do I build a borderlands style cell shaded comic book outline renderer?')">
+              <div class="art-card-accent" style="background:linear-gradient(90deg,#ff4466,#ffd166)"></div>
+              <div class="art-tag">Style 04</div>
+              <div class="art-name">Hard Cel / Comic Book</div>
+              <div class="art-desc">Borderlands, Guilty Gear Strive. Hard threshold cel shading, thick ink outlines
+                (screen-space Sobel edge detect), flat colour fills, action lines, stipple gradients.</div>
+              <div class="art-systems"><span>Sobel edges</span><span>Threshold cel</span><span>Flat
+                  fills</span><span>Action lines</span></div>
+            </div>
+            <div class="art-card" style="background:linear-gradient(135deg,#0d0d1a,#10102a)"
+              onclick="sendPrompt('How do I build a stylized low poly flat shaded art style in a game engine?')">
+              <div class="art-card-accent" style="background:linear-gradient(90deg,#7c5cfc,#a78bfa)"></div>
+              <div class="art-tag">Style 05</div>
+              <div class="art-name">Low Poly / Flat Design</div>
+              <div class="art-desc">Monument Valley, Alto's Odyssey. Flat-shaded tris, pastel palette, no normal maps,
+                ambient occlusion only, isometric or perspective with bloom, minimal geometry complexity.</div>
+              <div class="art-systems"><span>Flat shading</span><span>No normal
+                  maps</span><span>Bloom</span><span>Palette LUT</span></div>
+            </div>
+            <div class="art-card" style="background:linear-gradient(135deg,#1a110d,#261a0d)"
+              onclick="sendPrompt('How do I build a pixel art renderer with subpixel rendering and scanlines in a modern game engine?')">
+              <div class="art-card-accent" style="background:linear-gradient(90deg,#ff6b35,#ffd166)"></div>
+              <div class="art-tag">Style 06</div>
+              <div class="art-name">Pixel Art / Retro</div>
+              <div class="art-desc">Intentionally low-resolution render target, nearest-neighbour upscaling, CRT
+                scanline overlay, limited palette dithering, sprite-based characters on 3D world.</div>
+              <div class="art-systems"><span>Low-res RT</span><span>Nearest upsample</span><span>CRT
+                  post</span><span>Palette quantise</span></div>
+            </div>
+            <div class="art-card" style="background:linear-gradient(135deg,#0a1219,#0d1820)"
+              onclick="sendPrompt('How do I implement a wireframe and SDF-based technical art style renderer?')">
+              <div class="art-card-accent" style="background:linear-gradient(90deg,#00e5b4,#3b8bd4)"></div>
+              <div class="art-tag">Style 07</div>
+              <div class="art-name">Technical / SDF Abstract</div>
+              <div class="art-desc">Antichamber, Superhot. Wireframe overlays, SDF-field rendering, impossible geometry,
+                per-object render passes, stark colour blocking, no lighting simulation.</div>
+              <div class="art-systems"><span>SDF fields</span><span>Wireframe</span><span>Per-obj pass</span><span>Stark
+                  palettes</span></div>
+            </div>
+          </div>
+          <div
+            style="margin-top:18px;padding:16px;background:var(--surface);border-radius:10px;border:1px solid var(--border)">
+            <div
+              style="font-size:14px;letter-spacing:3px;color:var(--accent);text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:8px">
+              How style switching works in EGDGE</div>
+            <div style="font-size:16px;color:var(--muted);line-height:1.8">The render pipeline is built around a <strong
+                style="color:var(--text)">style profile</strong> — a data-driven config that specifies: which
+              post-process passes run, which shader permutations to load, what the tonemapper curve is, and any
+              per-material overrides. Switching art style = loading a new profile. Some styles require dedicated
+              geometry passes (outline detection, halftone), so the framegraph must be rebuilt when switching. Style
+              profiles can be blended at runtime for transitions — e.g. the world gradually becomes a comic book when
+              entering a zone.</div>
+          </div>
+        </div>
+
+        <!-- ═══════════ FUTUREPROOFING ═══════════ -->
+        <div id="panel-future" class="panel">
+          <div class="future-grid">
+            <div class="future-card">
+              <div class="future-horizon">Now → Year 3</div>
+              <div class="future-title">Abstraction-first architecture</div>
+              <div class="future-desc">Never call any GPU API directly in game code. Every renderer, audio, and IO call
+                goes through an abstraction layer. When Vulkan 2.0 or a new console API ships, only the backend changes.
+                This is the single biggest futureproofing investment and must be done in Phase 1 — it's almost
+                impossible to retrofit.</div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Now → Year 3</div>
+              <div class="future-title">Data-oriented design everywhere</div>
+              <div class="future-desc">Build the ECS and all high-frequency systems as pure data transformations. No
+                virtual functions in hot paths, no object-oriented inheritance in runtime systems. This makes the engine
+                compatible with future hardware acceleration (specialized AI chips, GPU-driven rendering) because the
+                data is already in the right shape.</div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Year 2–5</div>
+              <div class="future-title">Swappable LLM inference backend</div>
+              <div class="future-desc">The LLM landscape in 2030+ is unknowable. Design the inference layer as a pure
+                interface: send prompt → receive streamed text. The implementation (llama.cpp today, a purpose-built NPU
+                runtime tomorrow) is pluggable. Never hardcode model weights, API endpoints, or token formats into game
+                logic.</div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Year 2–5</div>
+              <div class="future-title">Mesh shader + GPU-driven rendering</div>
+              <div class="future-desc">Traditional draw calls are being replaced by mesh shaders and GPU-driven
+                pipelines (PS5, Xbox Series, DX12 Ultimate). Build the renderer to support both paths. In 5 years,
+                GPU-driven will be standard — if your framegraph isn't designed for it, you'll rewrite the renderer.
+              </div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Year 3–7</div>
+              <div class="future-title">Neural rendering readiness</div>
+              <div class="future-desc">NeRFs, 3D Gaussian Splatting, and neural texture compression are entering
+                production pipelines now. Reserve a rendering stage slot for neural inference passes. The asset pipeline
+                should be able to ingest Gaussian Splat exports as a scene representation alongside traditional meshes.
+              </div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Year 3–7</div>
+              <div class="future-title">Procedural content gen as first-class</div>
+              <div class="future-desc">AI-assisted content generation (models that generate textures, meshes, animations
+                from prompts) will be part of every AAA pipeline within 5 years. Design the asset pipeline with a plugin
+                slot for generative stages — don't assume all assets come from human artists.</div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Year 5–10</div>
+              <div class="future-title">WebGPU as a first-class target</div>
+              <div class="future-desc">WebGPU is reaching parity with native APIs. A web target lets you distribute
+                without a storefront, which is critical for adult content. Design the HAL to support WASM/WebGPU from
+                year one, even if you don't ship to it until year eight.</div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Year 5–10</div>
+              <div class="future-title">XR / spatial computing layer</div>
+              <div class="future-desc">Apple Vision Pro, future VR, AR glasses. The engine needs a stereo rendering
+                path, foveated rendering, and hand tracking input. Doesn't need to ship in phase one, but the HAL and
+                renderer must not make assumptions that break stereoscopic output.</div>
+            </div>
+            <div class="future-card">
+              <div class="future-horizon">Year 7+</div>
+              <div class="future-title">Engine licensing architecture</div>
+              <div class="future-desc">If Edge Engine becomes a platform for other developers, the entire codebase needs
+                module boundaries, SDK extraction, documentation generation, and a versioned public API. Plan for this
+                from year three — adding module boundaries after the fact takes years.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ═══════════ TEAM ═══════════ -->
+        <div id="panel-team" class="panel">
+          <div
+            style="margin-bottom:20px;padding:16px;background:var(--surface);border-radius:10px;border:1px solid var(--border)">
+            <div
+              style="font-size:13px;letter-spacing:2px;color:var(--accent3);text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:8px">
+              Team Sizing</div>
+            <div style="font-size:16px;color:var(--muted);line-height:1.8">I’m starting this as a solo developer to lay
+              the Phase 1
+              foundations. As the engine’s ambitions grow, I’ll bring on help to match the scale. Below is how I’m
+              planning the
+              team—starting lean, then adding exactly what’s needed to keep shipping.</div>
+          </div>
+          <div class="team-grid">
+            <div class="team-card">
+              <div class="team-phase-badge" style="color:var(--ph1)">Phase 1 — Year 1–2</div>
+              <div class="team-role">Core engine engineers</div>
+              <div class="team-count">3–5</div>
+              <div class="team-note">Renderer, ECS, foundation. Can be solo if founder is strong in all areas. Each
+                person needs to own multiple systems.</div>
+            </div>
+            <div class="team-card">
+              <div class="team-phase-badge" style="color:var(--ph2)">Phase 2 — Year 2–4</div>
+              <div class="team-role">+ Graphics / audio / physics specialists</div>
+              <div class="team-count">8–14</div>
+              <div class="team-note">GI and RT need a dedicated graphics engineer. Audio needs a DSP specialist. Physics
+                and world streaming need owners.</div>
+            </div>
+            <div class="team-card">
+              <div class="team-phase-badge" style="color:var(--ph3)">Phase 3 — Year 3–6</div>
+              <div class="team-role">+ Animation + AI engineers</div>
+              <div class="team-count">18–30</div>
+              <div class="team-note">Motion matching is a specialist field. GOAP/behavior trees need a dedicated AI
+                engineer. Add a mocap technical director.</div>
+            </div>
+            <div class="team-card">
+              <div class="team-phase-badge" style="color:var(--ph4)">Phase 4 — Year 4–7</div>
+              <div class="team-role">+ Tools engineers + tech artists</div>
+              <div class="team-count">30–50</div>
+              <div class="team-note">Building the 3D modeller alone could occupy 4–6 engineers for 2 years. Consider
+                scope vs. Blender integration.</div>
+            </div>
+            <div class="team-card">
+              <div class="team-phase-badge" style="color:var(--ph5)">Phase 5 — Year 5–9</div>
+              <div class="team-role">+ ML / AI researchers</div>
+              <div class="team-count">40–65</div>
+              <div class="team-note">LLM integration, TTS pipeline, and player modelling need ML engineers, not just
+                game programmers. New discipline.</div>
+            </div>
+            <div class="team-card">
+              <div class="team-phase-badge" style="color:var(--ph6)">Phase 6 — Year 7–10</div>
+              <div class="team-role">+ Platform + legal + safety</div>
+              <div class="team-count">60–100</div>
+              <div class="team-note">Console cert, GDPR, accessibility, adult content compliance all need
+                non-engineering headcount — legal, policy, QA.</div>
+            </div>
+            <div class="team-card" style="border-color:rgba(255,209,102,.3)">
+              <div class="team-phase-badge" style="color:var(--accent4)">Throughout all phases</div>
+              <div class="team-role">What you can outsource</div>
+              <div class="team-count" style="font-size:14px;color:var(--accent4)">Strategically</div>
+              <div class="team-note">Physics (use Jolt/Bullet/Havok), audio middleware (FMOD/Wwise), navmesh
+                (Recast/Detour), font rendering (FreeType/HarfBuzz). Build what differentiates Edge Engine; integrate
+                what doesn't.</div>
+            </div>
+            <div class="team-card" style="border-color:rgba(0,229,180,.3)">
+              <div class="team-phase-badge" style="color:var(--accent2)">Key principle</div>
+              <div class="team-role">Build vs. integrate decision</div>
+              <div class="team-count" style="font-size:14px;color:var(--accent2)">Critical</div>
+              <div class="team-note">Edge Engine's differentiators are: multi-style renderer, LLM-driven narrative,
+                motion matching AI, zero-import creation suite. Everything else — consider best-in-class middleware
+                first.</div>
+            </div>
+          </div>
+        </div>
+
+        <script>
+          function switchTab(id) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('panel-' + id).classList.add('active');
+          }
+          function togglePhase(id) {
+            const el = document.getElementById(id);
+            el.classList.toggle('open');
+          }
+        </script>
+</body>
+
+</html>

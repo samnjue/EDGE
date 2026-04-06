@@ -1,0 +1,6 @@
+C:/Users/njue/Documents/extreme digital/cmake/build/CMakeFiles/Tutorial.dir
+C:/Users/njue/Documents/extreme digital/cmake/build/CMakeFiles/edit_cache.dir
+C:/Users/njue/Documents/extreme digital/cmake/build/CMakeFiles/rebuild_cache.dir
+C:/Users/njue/Documents/extreme digital/cmake/build/MathFunctions/CMakeFiles/MathFunctions.dir
+C:/Users/njue/Documents/extreme digital/cmake/build/MathFunctions/CMakeFiles/edit_cache.dir
+C:/Users/njue/Documents/extreme digital/cmake/build/MathFunctions/CMakeFiles/rebuild_cache.dir

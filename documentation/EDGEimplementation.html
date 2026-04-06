@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDGE Implementation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #0a0a0f;
+            --surface: #12121a;
+            --surface2: #1a1a26;
+            --border: #2a2a3a;
+            --accent: #7c5cfc;
+            --accent2: #00e5b4;
+            --accent3: #ff6b35;
+            --accent4: #ffd166;
+            --text: #e8e8f0;
+            --muted: #6b6b8a;
+            --danger: #ff4466;
+            --ph1: #7c5cfc;
+            --ph2: #00e5b4;
+            --ph3: #ff6b35;
+            --ph4: #ffd166;
+            --ph5: #ff4466;
+            --ph6: #a78bfa;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Syne', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden
+        }
+
+        .header {
+            padding: 32px 32px 24px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .engine-name {
+            font-size: 13px;
+            letter-spacing: 4px;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+            margin-bottom: 6px;
+            text-transform: uppercase
+        }
+
+        .title {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 30%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            margin-bottom: 4px
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace
+        }
+
+        .stats {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+            flex-wrap: wrap
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            gap: 2px
+        }
+
+        .stat-val {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent2);
+            font-family: 'Space Mono', monospace
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 2px
+        }
+
+        .prog-wrap {
+            margin-top: 14px;
+            max-width: 500px;
+            background: var(--surface2);
+            border-radius: 4px;
+            height: 4px;
+            overflow: hidden
+        }
+
+        .prog-bar {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            transition: width .4s
+        }
+
+        .controls {
+            padding: 14px 32px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .filter-btn {
+            padding: 6px 13px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+            font-size: 11.5px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all .2s;
+            text-transform: uppercase
+        }
+
+        .filter-btn:hover {
+            color: var(--text);
+            border-color: var(--accent)
+        }
+
+        .filter-btn.active {
+            color: #fff;
+            border-color: var(--accent);
+            background: var(--accent)
+        }
+
+        .filter-btn[data-ph="2"].active {
+            background: var(--ph2);
+            border-color: var(--ph2);
+            color: #0a0a0f
+        }
+
+        .filter-btn[data-ph="3"].active {
+            background: var(--ph3);
+            border-color: var(--ph3)
+        }
+
+        .filter-btn[data-ph="4"].active {
+            background: var(--ph4);
+            border-color: var(--ph4);
+            color: #0a0a0f
+        }
+
+        .filter-btn[data-ph="5"].active {
+            background: var(--ph5);
+            border-color: var(--ph5)
+        }
+
+        .filter-btn[data-ph="6"].active {
+            background: var(--ph6);
+            border-color: var(--ph6)
+        }
+
+        .search {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            color: var(--text);
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            width: 210px;
+            outline: none;
+            transition: border-color .2s;
+            margin-left: auto
+        }
+
+        .search:focus {
+            border-color: var(--accent)
+        }
+
+        .search::placeholder {
+            color: var(--muted)
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: calc(100vh - 180px)
+        }
+
+        .sidebar {
+            border-right: 1px solid var(--border);
+            padding: 16px 0;
+            position: sticky;
+            top: 0;
+            height: calc(100vh - 160px);
+            overflow-y: auto
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 3px
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border)
+        }
+
+        .ph-label {
+            padding: 10px 16px 4px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace
+        }
+
+        .nav-item {
+            padding: 7px 16px;
+            cursor: pointer;
+            border-left: 2px solid transparent;
+            font-size: 16px;
+            color: var(--muted);
+            transition: all .15s;
+            line-height: 1.3
+        }
+
+        .nav-item:hover {
+            color: var(--text);
+            background: var(--surface)
+        }
+
+        .nav-item.active {
+            color: var(--text);
+            border-left-color: var(--accent);
+            background: var(--surface)
+        }
+
+        .nav-num {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            opacity: .5;
+            margin-right: 5px
+        }
+
+        .steps-area {
+            padding: 20px 28px;
+            overflow-y: auto
+        }
+
+        .step-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 14px;
+            overflow: hidden;
+            transition: border-color .2s;
+            scroll-margin-top: 20px
+        }
+
+        .step-card:hover {
+            border-color: rgba(124, 92, 252, .3)
+        }
+
+        .step-card.done {
+            border-color: rgba(0, 229, 180, .25)
+        }
+
+        .step-card.done .step-header {
+            opacity: .55
+        }
+
+        .step-card.hidden {
+            display: none
+        }
+
+        .step-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 18px;
+            cursor: pointer
+        }
+
+        .num-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            flex-shrink: 0
+        }
+
+        .step-num {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px;
+            font-weight: 700;
+            border: 1px solid;
+            flex-shrink: 0;
+            margin-top: 18px
+        }
+
+        .step-check {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--accent2);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent2);
+            font-size: 16px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background .2s
+        }
+
+        .step-check:hover {
+            background: rgba(0, 229, 180, .1)
+        }
+
+        .step-card.done .step-num {
+            display: none
+        }
+
+        .step-card.done .step-check {
+            display: flex
+        }
+
+        .step-meta {
+            flex: 1
+        }
+
+        .step-ph-tag {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+            margin-bottom: 3px;
+            opacity: .7
+        }
+
+        .step-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 3px;
+            line-height: 1.3
+        }
+
+        .step-desc {
+            font-size: 15px;
+            color: var(--muted);
+            line-height: 1.4
+        }
+
+        .step-expand {
+            font-size: 14px;
+            color: var(--muted);
+            transition: transform .3s;
+            flex-shrink: 0;
+            margin-top: 8px
+        }
+
+        .step-card.open .step-expand {
+            transform: rotate(90deg)
+        }
+
+        .step-body {
+            display: none;
+            padding: 0 18px 18px 64px
+        }
+
+        .step-card.open .step-body {
+            display: block
+        }
+
+        .sec-title {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-family: 'Space Mono', monospace;
+            color: var(--muted);
+            margin: 12px 0 6px
+        }
+
+        .tasks {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+        .task {
+            display: flex;
+            align-items: flex-start;
+            gap: 7px;
+            font-size: 17px;
+            color: var(--muted);
+            line-height: 1.5
+        }
+
+        .task::before {
+            content: "→";
+            color: var(--accent2);
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: 16px
+        }
+
+        .res-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 4px
+        }
+
+        .res-tag {
+            background: rgba(124, 92, 252, .08);
+            border: 1px solid rgba(124, 92, 252, .2);
+            border-radius: 4px;
+            padding: 2px 9px;
+            font-size: 14px;
+            font-family: 'Space Mono', monospace;
+            color: var(--accent)
+        }
+
+        .step-warn {
+            background: rgba(255, 107, 53, .06);
+            border: 1px solid rgba(255, 107, 53, .2);
+            border-radius: 6px;
+            padding: 9px 12px;
+            margin-top: 10px;
+            font-size: 17px;
+            color: var(--accent3);
+            line-height: 1.5
+        }
+
+        .step-warn::before {
+            content: "! ";
+            font-weight: 700
+        }
+
+        .step-out {
+            background: rgba(0, 229, 180, .05);
+            border: 1px solid rgba(0, 229, 180, .15);
+            border-radius: 6px;
+            padding: 9px 12px;
+            margin-top: 8px;
+            font-size: 17px;
+            color: var(--accent2);
+            line-height: 1.5
+        }
+
+        .step-out::before {
+            content: "Done when: ";
+            font-weight: 700
+        }
+
+        .done-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all .2s;
+            text-transform: uppercase;
+            letter-spacing: 1px
+        }
+
+        .done-btn:hover {
+            border-color: var(--accent2);
+            color: var(--accent2)
+        }
+
+        ::-webkit-scrollbar {
+            width: 3px;
+            height: 3px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 2px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <div class="engine-name"></div>
+        <div class="title">EDGE Implementation</div>
+        <div class="subtitle"></div>
+        <div class="stats">
+            <div class="stat"><span class="stat-val" id="s-total">0</span><span class="stat-label">Total steps</span>
+            </div>
+            <div class="stat"><span class="stat-val" id="s-done">0</span><span class="stat-label">Completed</span></div>
+            <div class="stat"><span class="stat-val" id="s-pct">0%</span><span class="stat-label">Progress</span></div>
+            <div class="stat"><span class="stat-val">10–14 yrs</span><span class="stat-label">Timeline</span></div>
+        </div>
+        <div class="prog-wrap">
+            <div class="prog-bar" id="prog" style="width:0%"></div>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="filter-btn active" data-ph="all" onclick="filterPh('all',this)">All</button>
+        <button class="filter-btn" data-ph="1" onclick="filterPh('1',this)">Ph 1 — Foundation</button>
+        <button class="filter-btn" data-ph="2" onclick="filterPh('2',this)">Ph 2 — Renderer</button>
+        <button class="filter-btn" data-ph="3" onclick="filterPh('3',this)">Ph 3 — Anim & AI</button>
+        <button class="filter-btn" data-ph="4" onclick="filterPh('4',this)">Ph 4 — Creation Suite</button>
+        <button class="filter-btn" data-ph="5" onclick="filterPh('5',this)">Ph 5 — LLM Runtime</button>
+        <button class="filter-btn" data-ph="6" onclick="filterPh('6',this)">Ph 6 — Ship</button>
+        <input class="search" type="text" placeholder="Search steps..." oninput="doSearch(this.value)">
+    </div>
+    <div class="main">
+        <div class="sidebar" id="sidebar"></div>
+        <div class="steps-area" id="area"></div>
+    </div>
+    <script>
+        const PC = { 1: '#7c5cfc', 2: '#00e5b4', 3: '#ff6b35', 4: '#ffd166', 5: '#ff4466', 6: '#a78bfa' };
+        const PN = { 1: 'Phase 1', 2: 'Phase 2', 3: 'Phase 3', 4: 'Phase 4', 5: 'Phase 5', 6: 'Phase 6' };
+        const S = [
+            {
+                ph: 1, id: 'p1s1', t: 'Set up the project structure', d: 'C++ project, build system, directory layout, compiler flags.',
+                tasks: ['Choose C++ standard — C++17 minimum, C++20 preferred', 'Set up CMake as your build system — targets all platforms from one config', 'Create top-level directories: engine/, tools/, editor/, game/, third_party/, docs/', 'Configure strict compiler warnings: -Wall -Wextra on GCC/Clang, /W4 on MSVC', 'Set up clang-format for consistent code style from day one', 'Add .gitignore and initialize git — commit after every working change', 'Create a sandbox main.cpp that opens a blank OS window using SDL2 to verify the toolchain'],
+                res: ['CMake docs', 'SDL2', 'cppreference.com'],
+                warn: 'Do not start designing the engine structure. Get a window open. Everything else follows from feedback.',
+                out: 'A blank window opens on screen. Your build compiles clean. Git history has first commit.'
+            },
+
+            {
+                ph: 1, id: 'p1s2', t: 'Build the platform HAL — OS and windowing', d: 'Abstract away the OS so no engine code ever calls Win32/Cocoa/Xlib directly.',
+                tasks: ['Define a Platform interface: createWindow(), pollEvents(), swapBuffers(), getTime()', 'Implement for Windows (Win32), Linux (Xlib/Wayland), macOS (Cocoa via Objective-C++)', 'Handle window resize, focus, close events through an event queue — not callbacks', 'Expose a monotonic high-resolution timer per platform', 'Abstract file I/O: readFile(), writeFile(), fileExists(), listDirectory()', 'Build a logging system: log levels DEBUG/INFO/WARN/ERROR, timestamps, file output', 'Wrap all platform calls in an IPlatform interface — game code only calls the interface'],
+                res: ['Handmade Hero EP 1–21 (Win32 platform layer)', 'SDL2 source as reference'],
+                warn: 'Resist using SDL2 as your permanent HAL. Use it only for learning. EDGE needs its own HAL for futureproofing.',
+                out: 'Window opens on all target desktop OSes from the same codebase. File I/O and logging work.'
+            },
+
+            {
+                ph: 1, id: 'p1s3', t: 'Build the memory allocator layer', d: 'Custom allocators that eliminate OS allocation calls from hot paths.',
+                tasks: ['Implement a linear/arena allocator: pre-allocate a large block, bump a pointer forward, reset all at once', 'Implement a pool allocator: fixed-size slots, free list, zero fragmentation', 'Implement a stack allocator: push/pop frames, used for per-frame scratch memory', 'Wrap all three behind an Allocator interface so systems are allocator-agnostic', 'Build a memory tracker in debug builds: track sizes, catch double-frees, report leaks at shutdown', 'Create a global memory budget: decide at startup how much RAM each system gets and enforce it', 'Study TLSF (Two-Level Segregate Fit) as a future general-purpose allocator option'],
+                res: ['Game Programming Patterns — Memory chapter', 'TLSF paper (Masmano 2004)'],
+                warn: 'Never call malloc/new in the game loop after this point. Every allocation goes through your allocators.',
+                out: '10,000 allocations in a loop with zero OS calls. Memory tracker shows zero leaks on clean shutdown.'
+            },
+
+            {
+                ph: 1, id: 'p1s4', t: 'Build the math library with SIMD', d: 'Vectors, matrices, quaternions — all SIMD-accelerated.',
+                tasks: ['Implement Vec2, Vec3, Vec4 — dot, cross, normalize, length', 'Implement Mat4 — multiply, transpose, inverse, perspective, lookAt, translate, rotate, scale', 'Implement Quaternion — from euler, from axis-angle, slerp, rotate vector', 'Add Ray, AABB, Plane, Frustum primitives', 'Wrap SSE2/AVX intrinsics for Vec4 and Mat4 on x86 — use NEON macros for ARM', 'Write Spline types (Catmull-Rom, Bezier) — needed for animation curves and camera paths', 'Unit test every function: known-good results and edge cases'],
+                res: ['DirectXMath source (SIMD reference)', 'Intel Intrinsics Guide', 'glm source (reference only)'],
+                warn: 'Do not use GLM in the final engine. Use it as a correctness reference while building yours.',
+                out: 'All math types pass unit tests. Vec4 multiply benchmarks faster than scalar equivalent.'
+            },
+
+            {
+                ph: 1, id: 'p1s5', t: 'Build the job system', d: 'Multi-core task parallelism — the engine runs on all cores from here forward.',
+                tasks: ['Create a ThreadPool: spin up N-1 worker threads where N = hardware_concurrency', 'Build a work-stealing deque per thread — workers steal from each other when idle', 'Define a Job struct: function pointer + data pointer + atomic counter for completion', 'Implement job dependencies: a job can specify prerequisite counters it waits on', 'Add fiber support: fibers let jobs suspend mid-execution waiting on sub-jobs', 'Build a KickJobs() / WaitForCounter() API that all engine systems use', 'Stress test: 100,000 jobs dispatched per frame, verify no deadlock or starvation'],
+                res: ['Naughty Dog GDC 2015 "Parallelizing the Naughty Dog Engine"'],
+                warn: 'Lock-free data structures are subtle — test with thread sanitizer (clang -fsanitize=thread) before trusting.',
+                out: 'Frame time drops measurably when using 8 cores vs 1. Jobs complete in correct dependency order every time.'
+            },
+
+            {
+                ph: 1, id: 'p1s6', t: 'Build the GPU abstraction layer (RHI)', d: 'The layer that isolates Vulkan/DX12/Metal from all engine code above it.',
+                tasks: ['Define the RHI interface: Device, CommandBuffer, Buffer, Texture, Pipeline, RenderPass, Swapchain', 'Implement Vulkan backend first — the most explicit API, teaches you what abstraction you need', 'Create VulkanDevice: instance, physical device selection, logical device, queues', 'Create VulkanSwapchain: surface, format selection, image views, framebuffers', 'Create VulkanCommandBuffer: recording, submission, fences and semaphores', 'Implement resource creation: createBuffer() with staging path, createTexture() with mip generation', 'Add a descriptor set abstraction so shaders declare resource bindings portably'],
+                res: ['vulkan-tutorial.com (read end to end first)', 'vkguide.dev', 'Vulkan spec chapters 2–7'],
+                warn: 'This is the hardest step in Phase 1. Budget 2–3 months. Mistakes here infect everything above.',
+                out: 'A colored triangle renders via your RHI, not raw Vulkan calls. Validation layers show zero errors.'
+            },
+
+            {
+                ph: 1, id: 'p1s7', t: 'Get a triangle on screen', d: 'First rendered output. The moment the engine is real.',
+                tasks: ['Write a vertex buffer with 3 hardcoded positions through your RHI createBuffer()', 'Write a minimal vertex shader: gl_Position = vec4(pos, 0.0, 1.0)', 'Write a minimal fragment shader outputting a solid color', 'Create a pipeline, a renderpass, record a draw call through your CommandBuffer', 'Submit the frame, present through the swapchain', 'Add frame timing: measure CPU and GPU frame time separately', 'Print frame stats to the log every 60 frames'],
+                res: [], warn: '',
+                out: 'A triangle is visible on screen. GPU validation layers are silent. Frame time is measured and logged.'
+            },
+
+            {
+                ph: 1, id: 'p1s8', t: 'Build the scripting VM and sandbox', d: 'A sandboxed Lua VM for gameplay logic — critical for iteration speed and modding.',
+                tasks: ['Integrate LuaJIT or Lua 5.4 via CMake', 'Write a ScriptEngine class: init, shutdown, loadFile(), callFunction(), handleError()', 'Build a binding layer: expose engine types (Vec3, Entity, Input) to Lua without exposing internals', 'Implement a sandbox: restrict dangerous Lua libraries (io, os, debug) in untrusted scripts', 'Add hot-reload: watch script files for changes and re-execute without restarting', 'Write a ScriptComponent that attaches a Lua script to an ECS entity', 'Add a script console to your debug overlay for live Lua evaluation'],
+                res: ['Programming in Lua (free online)', 'sol2 — C++ Lua binding library'],
+                warn: 'The scripting VM must be sandboxed from day one. Mods and player scripts run here — untrusted input.',
+                out: 'A Lua script can spawn an entity, move it, and print to the console. Hot-reload works without restarting.'
+            },
+
+            {
+                ph: 1, id: 'p1s9', t: 'Build the ECS core', d: 'The data model for every game object in EDGE.',
+                tasks: ['Define Entity as a 64-bit ID: 32-bit index + 32-bit generation counter to prevent stale ID use', 'Define Component as pure data — no methods, no virtuals, just a struct', 'Implement Archetype storage: entities with the same component set live in contiguous arrays', 'Build a World class: createEntity(), destroyEntity(), addComponent<T>(), getComponent<T>()', 'Implement a Query system: iterate all entities with a given set of components', 'Add a SystemScheduler: systems declare read/write dependencies, scheduler parallelizes via job system', 'Design component serialization to JSON for editor use from the start'],
+                res: ['EnTT library source (ECS reference)', 'Unity DOTS docs (architecture reference)'],
+                warn: 'ECS design decisions are nearly irreversible. Build, test, stress test 100k entities before moving on.',
+                out: '10,000 entities with Transform + Mesh components iterate at 60fps. Parallel system dispatch works correctly.'
+            },
+
+            {
+                ph: 1, id: 'p1s10', t: 'Load a mesh and render it', d: 'First real 3D content — connects the RHI to the ECS.',
+                tasks: ['Write an OBJ loader: positions, normals, UVs, faces', 'Define Mesh: vertex buffer handle, index buffer handle, submesh list, bounding box', 'Create a MeshComponent and attach it to an ECS entity', 'Build a basic RenderSystem: query Transform + MeshComponent, submit draw calls', 'Implement a Camera with perspective and view matrix from position and target', 'Add mouse and keyboard input to fly the camera around the scene', 'Compute and submit a model-view-projection matrix as a push constant'],
+                res: ['tinyobjloader (reference)'], warn: '',
+                out: 'A 3D mesh renders on screen. Camera flies around it. Draw call count shown in debug overlay.'
+            },
+
+            {
+                ph: 1, id: 'p1s11', t: 'Build the input and action remapping system', d: 'Abstract raw device input into gameplay actions with full rebinding support.',
+                tasks: ['Define an ActionMap: named actions (Jump, Attack, MoveForward) mapped to physical keys/buttons', 'Layer it above the HAL input — HAL gives raw events, ActionMap translates them', 'Support multiple device types per action: keyboard key OR gamepad button OR mouse click', 'Implement rebinding: save/load action map from a config file', 'Add combo detection: sequence of actions within a time window triggers a combo action', 'Add accessibility remapping: any action can be remapped to any device input', 'Expose the action map to the scripting VM so Lua queries actions, not raw keys'],
+                res: [], warn: '',
+                out: 'Pressing Space and pressing A on a gamepad both trigger the same Jump action. Rebinding saves and persists.'
+            },
+
+            {
+                ph: 1, id: 'p1s12', t: 'Build the render debug layer', d: 'Frame capture, overdraw visualization, draw call inspector — your eyes into the GPU.',
+                tasks: ['Integrate RenderDoc API so the engine can programmatically trigger frame captures', 'Add an overdraw visualization pass: renders fragment write count as a heat map', 'Build a draw call inspector overlay: draw count, triangle count, state changes per frame', 'Add GPU timestamp queries around each render pass, show per-pass GPU time in overlay', 'Implement a debug draw system: drawLine(), drawBox(), drawSphere() for gameplay debugging', 'Add a wireframe toggle that overrides the current pipeline state', 'Route GPU validation layer output to your logging system'],
+                res: ['RenderDoc API docs'], warn: '',
+                out: 'You can capture a frame in RenderDoc without leaving the engine. Overdraw hotspots are immediately visible.'
+            },
+
+            {
+                ph: 1, id: 'p1s13', t: 'Build the frame profiler', d: 'CPU and GPU timing for every system — you cannot optimize what you cannot measure.',
+                tasks: ['Integrate Tracy profiler: add ZoneScoped macros to every system update function', 'Add GPU zones using your RHI timestamp query abstraction', 'Build a rolling frame time graph in debug overlay: last 128 frames, min/max/avg', 'Add per-system CPU breakdown: renderer, physics, AI, audio shown as a stacked bar', 'Implement a budget system: flag systems that exceed their allocated frame budget in red', 'Add memory tracking to the overlay: show current usage per allocator pool', 'Strip the profiler from final release builds'],
+                res: ['Tracy profiler (wolfpld.github.io/tracy)'],
+                warn: 'Profile constantly throughout development. Do not wait until the engine is slow to start measuring.',
+                out: 'Tracy shows a live flame graph of every function. GPU time per render pass is visible in the overlay.'
+            },
+
+            {
+                ph: 2, id: 'p2s1', t: 'Build the material and shader system', d: 'PBR materials, shader compilation, shader permutation cache.',
+                tasks: ['Define a Material: shader reference + parameter block (albedo, roughness, metallic, emissive) + texture set', 'Build a ShaderCompiler: GLSL/HLSL source → SPIR-V (Vulkan) or DXIL (DX12) or Metal IR', 'Implement the shader permutation system: #define flags generate variants (WITH_NORMALMAP, ALPHATEST, etc.)', 'Build a permutation cache: hash the define set, cache compiled SPIR-V to disk, skip recompile if unchanged', 'Add async shader compilation: compile permutations on worker threads, use a fallback shader while compiling', 'Implement shader hot-reload: watch .glsl files, recompile on change, swap pipeline without restart', 'Build a MaterialLibrary: named materials loaded from JSON, shared by multiple mesh instances'],
+                res: ['shaderc library (Google)', 'SPIRV-Cross (reflection)'],
+                warn: 'Design the permutation system before you write your second shader. Retrofitting it later is catastrophic.',
+                out: 'Changing roughness in a JSON file updates the material live. Shader recompiles in background without stutter.'
+            },
+
+            {
+                ph: 2, id: 'p2s2', t: 'Build the framegraph', d: 'Declarative render pass dependency graph — the backbone of the multi-pass renderer.',
+                tasks: ['Define RenderPass: input textures, output textures, depth target, execute callback', 'Build a FrameGraph: passes register reads/writes, graph resolves dependencies automatically', 'Implement automatic resource barriers: framegraph inserts Vulkan image layout transitions', 'Add transient resource allocation: intermediate render targets suballocated from a pool', 'Implement pass culling: passes with no consumers this frame are automatically skipped', 'Add debug visualization: render the framegraph as a DAG in the debug overlay', 'Write the first real graph: GBuffer → Lighting → Tonemapper → UI'],
+                res: ['"FrameGraph: Extensible Rendering Architecture in Frostbite" GDC 2017 (Yuriy ONeill)', 'Themaister Granite renderer (open source framegraph reference)'],
+                warn: 'The framegraph is the most important renderer architecture decision. Get it right before adding passes.',
+                out: 'Adding a new render pass is 20 lines of code. Barrier insertion is automatic and validation-layer clean.'
+            },
+
+            {
+                ph: 2, id: 'p2s3', t: 'Build the deferred PBR renderer', d: 'GBuffer, lighting, shadows — foundation of photorealistic rendering.',
+                tasks: ['Implement a GBuffer: albedo+alpha, world normal, roughness+metallic+AO, emissive, depth — pack tightly', 'Write the geometry pass: populate GBuffer from mesh + material', 'Write a screen-space lighting pass: reconstruct world position from depth, evaluate PBR BRDF (GGX/Smith)', 'Implement cascaded shadow maps for the directional light: 4 cascades, PCF soft shadows', 'Add point lights and spot lights with shadow cubemaps', 'Implement SSAO — run after GBuffer, before lighting', 'Add ACES filmic tonemapper and exposure control in the final pass'],
+                res: ['learnopengl.com deferred shading', 'Physically Based Rendering book (free online)', 'Epic "Real Shading in Unreal Engine 4"'],
+                warn: '',
+                out: 'A scene with 100 dynamic lights runs at 60fps. Shadows show correct cascade transitions.'
+            },
+
+            {
+                ph: 2, id: 'p2s4', t: 'Build occlusion culling', d: 'HZB and portal culling — do not send invisible geometry to the GPU.',
+                tasks: ['Implement frustum culling: test each mesh AABB against the camera frustum, skip draw calls outside', 'Build a Hierarchical Z-Buffer (HZB): downsample the previous frames depth buffer into a mip chain', 'Implement GPU occlusion: before rendering an object, test its AABB against the HZB — skip if occluded', 'Add a software rasterizer occluder path for large static blockers like terrain and buildings', 'Implement portal culling for interiors: portal polygons between rooms, only render visible rooms', 'Integrate culling results into the ECS render system', 'Track and display culled object count in the profiler overlay'],
+                res: ['GPU Gems 2 — Chapter 6 (HZB occlusion)'],
+                warn: 'Test culling correctness by color-coding culled vs rendered objects. Incorrect culling pops geometry.',
+                out: 'A dense city scene culls 70%+ of objects. Frame time drops proportionally. Zero visible pop-in artifacts.'
+            },
+
+            {
+                ph: 2, id: 'p2s5', t: 'Build global illumination and ray tracing', d: 'Lumen-style GI and hardware ray tracing for reflections and shadows.',
+                tasks: ['Implement screen-space reflections (SSR) as baseline — fast, good for flat surfaces', 'Add a light probe system: bake irradiance cubemaps at probe positions, interpolate at runtime', 'Implement hardware ray tracing (DXR/VK_KHR_ray_tracing): start with ray-traced sun shadows', 'Add ray-traced reflections: trace one reflection ray per pixel, fall back to SSR when RT budget exceeded', 'Implement a Radiance Cache (Lumen-style): sparse voxel grid updated incrementally each frame', 'Add indirect diffuse from the radiance cache into the lighting pass', 'Implement a temporal accumulation filter to denoise ray-traced results over multiple frames'],
+                res: ['Lumen technical deep dive (Epic GDC 2022)', 'NVIDIA Ray Tracing Gems (free PDF)', 'DXR tutorial series (Microsoft)'],
+                warn: 'RT is a 12+ month feature. Ship SSR and light probes first — add RT progressively.',
+                out: 'Mirrors show accurate reflections. Indirect light bounces from colored walls. RT shadows have soft penumbrae.'
+            },
+
+            {
+                ph: 2, id: 'p2s6', t: 'Build temporal upscaling', d: 'Render at lower resolution, reconstruct high quality — the key to lower system requirements.',
+                tasks: ['Implement TAA first — it uses the same reprojection machinery as upscaling', 'Add jitter to the camera projection matrix each frame (Halton sequence)', 'Build a reprojection pass: use motion vectors to reproject the previous frame onto the current', 'Implement a history buffer with feedback: blend current frame with reprojected history, reject on disocclusion', 'Add a sharpening pass after upscaling to recover lost detail', 'Build a dynamic resolution scaling controller: adjust render resolution to maintain target framerate', 'Evaluate FSR 2 (AMD, open source) and XeSS (Intel) as alternative backends'],
+                res: ['Brian Karis "Temporal Supersampling and Antialiasing" (Epic)', 'AMD FSR 2 source code (GitHub)'],
+                warn: 'Motion vectors must be output by every moving object including particles and skinned meshes — or ghosting appears.',
+                out: 'Native 4K quality at 1080p render resolution. Dynamic resolution keeps 60fps on weaker GPU.'
+            },
+
+            {
+                ph: 2, id: 'p2s7', t: 'Build atmosphere and volumetric clouds', d: 'Physically-based sky, god rays, and volumetric cloud layer.',
+                tasks: ['Implement Hillaire atmospheric scattering: precompute transmittance and scattering LUTs', 'Render sky by ray-marching through the atmosphere model — sun disk, sky color, horizon glow', 'Add aerial perspective: distant objects desaturate based on transmittance LUT', 'Implement volumetric cloud rendering: ray-march through a 3D noise cloud texture in a dedicated pass', 'Add cloud shadow casting on terrain using a projected shadow map', 'Implement volumetric fog: ray-march through a frustum-aligned voxel grid, inject lights into it', 'Add god rays as a screen-space occlusion + blur effect from the sun position'],
+                res: ['Hillaire "A Scalable and Production Ready Sky and Atmosphere Rendering Technique" EGSR 2020', 'Frostbite "Physically-Based Sky, Atmosphere and Cloud Rendering" GDC 2016'],
+                warn: '',
+                out: 'Sky changes color at sunset. Clouds cast shadows on terrain. God rays visible through forest canopy.'
+            },
+
+            {
+                ph: 2, id: 'p2s8', t: 'Build the style render pipeline', d: 'All 7 art styles switchable at runtime via data-driven style profiles.',
+                tasks: ['Define a StyleProfile as data: post-process pass list, shader permutation overrides, tonemapper curve', 'Implement cel shading: quantize diffuse to N steps, add screen-space Sobel edge detection outline pass', 'Implement halftone post-process: sample a Ben-Day dot pattern, modulate by luminance', 'Add painterly filter: bilateral blur + edge-aware sharpening + brush-stroke texture overlay', 'Implement pixel art mode: render to low-res target, upsample with nearest-neighbor, add CRT scanline pass', 'Build a StyleProfileManager: load profiles from JSON, switch by rebuilding framegraph', 'Add runtime profile blending: lerp between two style profiles over N frames for zone transitions'],
+                res: [],
+                warn: 'Style switching rebuilds the framegraph and causes a brief hitch. Pre-warm the new framegraph before switching.',
+                out: 'All 7 art styles render correctly. Switching takes under 100ms. Zone transitions blend smoothly.'
+            },
+
+            {
+                ph: 2, id: 'p2s9', t: 'Build water and ocean rendering', d: 'FFT ocean, buoyancy, shoreline — dedicated renderer feature separate from physics fluid sim.',
+                tasks: ['Implement FFT ocean: generate a Philips spectrum, inverse FFT each frame to produce a displacement map', 'Apply displacement in the vertex shader to a tessellated grid mesh', 'Compute surface normals analytically from the displacement gradient', 'Add subsurface scattering approximation for shallow water color based on depth', 'Implement a planar reflection pass for calm water surfaces', 'Add shoreline foam: sample water depth, blend foam texture where depth is shallow', 'Build a buoyancy system: sample the displacement map CPU-side for physics objects on water'],
+                res: ['Jerry Tessendorf "Simulating Ocean Water" 2001'], warn: '',
+                out: 'Ocean displaces correctly. Objects float. Shoreline foam appears where water meets terrain.'
+            },
+
+            {
+                ph: 2, id: 'p2s10', t: 'Build the 3D spatial audio engine', d: 'Ambisonics, HRTF, occlusion, reverb, procedural music.',
+                tasks: ['Integrate miniaudio or implement a custom mixer: mix stereo PCM buffers at 48kHz', 'Implement 3D audio positioning: attenuation by distance, panning by azimuth', 'Add HRTF: convolve audio with HRTF filter for binaural 3D positioning', 'Implement audio occlusion: ray cast to source, attenuate high frequencies when blocked', 'Implement reverb zones: define impulse response per room, blend as listener moves', 'Build a procedural music system: layer stems, fade in/out based on tension variable', 'Add a lip sync audio analyzer: extract amplitude envelope to drive jaw blend shape weight'],
+                res: ['Steam Audio SDK (HRTF reference)', 'miniaudio library'],
+                warn: 'HRTF convolution is expensive — run on a dedicated audio thread, not the main thread.',
+                out: 'Sound sources occlude behind walls. Reverb zones cross-fade. Music tension reacts to gameplay state.'
+            },
+
+            {
+                ph: 2, id: 'p2s11', t: 'Build world streaming v1', d: 'Cell-based loading, async I/O, virtual texturing — the open world backbone.',
+                tasks: ['Divide the world into a grid of cells (e.g. 256m x 256m each)', 'Build a streaming manager: given camera position, determine which cells to load or unload', 'Implement async cell loading on job system workers — never block the game thread on I/O', 'Build a virtual texture system: one giant virtual texture for the world, stream mip tiles by feedback buffer', 'Implement LOD management: 4 LOD levels per mesh, select LOD by projected screen size', 'Implement interior portal culling: portal polygons between indoor cells, cull non-visible rooms', 'Test with worst case: player teleporting across the world rapidly'],
+                res: ['Wihlidal "Optimizing the Graphics Pipeline with Compute" GDC 2016'],
+                warn: 'Streaming bugs compound. Test with worst-case teleport patterns from day one.',
+                out: '4km² terrain streams without hitch. VRAM stays under budget. No pop-in at normal movement speeds.'
+            },
+
+            {
+                ph: 2, id: 'p2s12', t: 'Build the physics engine integration', d: 'Rigid body, vehicle sim, soft body, cloth, destruction.',
+                tasks: ['Integrate Jolt Physics (MIT license) as your physics backend', 'Build a PhysicsSystem in the ECS: sync Transform components with Jolt body positions each frame', 'Implement collision layers and filters: define which objects collide with what', 'Add vehicle simulation using Jolt vehicle constraint for cars, bikes, boats', 'Implement cloth simulation: Jolt soft body or custom PBD cloth solver', 'Add destruction: pre-fracture meshes offline with Voronoi cells, activate rigid body chunks on impact', 'Implement ragdoll: create a constraint skeleton matching the animation skeleton, activate on death'],
+                res: ['Jolt Physics (jrouwe/JoltPhysics on GitHub)', 'Position-Based Dynamics paper (Muller 2007)'],
+                warn: 'Never run physics on the render thread. Physics runs at a fixed 60Hz or 120Hz timestep on its own job.',
+                out: '1,000 rigid bodies simulate stably. Vehicles drive on terrain. Cloth drapes over objects correctly.'
+            },
+
+            {
+                ph: 3, id: 'p3s1', t: 'Build the skeletal animation system', d: 'Skeleton loading, keyframe playback, GPU skinning.',
+                tasks: ['Define Skeleton: parent index array, bind-pose matrices, joint names', 'Define AnimationClip: channels per joint (position/rotation/scale curves), duration, loop flag', 'Implement keyframe interpolation: linear for position/scale, slerp for rotation quaternions', 'Build a Pose: array of local joint transforms evaluated from a clip at a given time', 'Implement forward kinematics: compute world-space joint matrices from local poses up the hierarchy', 'Implement GPU skinning: upload joint matrices as an SSBO, run a compute shader to skin vertices', 'Load FBX/GLTF skeletal data using assimp as an offline processing step'],
+                res: ['learnopengl.com skeletal animation chapter', 'GLTF 2.0 spec animation section', 'assimp library'],
+                warn: '',
+                out: 'A character mesh deforms correctly as it plays a walk clip. GPU skinning runs in compute.'
+            },
+
+            {
+                ph: 3, id: 'p3s2', t: 'Build the animation compression system', d: 'ACL compression for the mocap database — required before motion matching.',
+                tasks: ['Integrate ACL (Animation Compression Library, MIT license) — used in Fortnite', 'Compress all animation clips offline as part of the asset pipeline step', 'Implement streaming decompression: decompress only frames needed for current playback time', 'Add delta compression for additive animations — they are highly repetitive and compress extremely well', 'Build a compression quality tool: show original vs compressed pose error per joint, flag excessive errors', 'Measure memory: uncompressed walk cycle vs ACL compressed — aim for 10:1 ratio or better', 'Integrate into the CI pipeline so every checked-in animation is auto-compressed'],
+                res: ['ACL (nfrechette/acl on GitHub)', 'Nicholas Frechette ACL blog'],
+                warn: 'A 10,000-clip mocap database is 50–200GB uncompressed. ACL gets it under 20GB. Do this before motion matching.',
+                out: '10,000 clips stored in under 20GB. Decompression adds under 0.5ms per frame.'
+            },
+
+            {
+                ph: 3, id: 'p3s3', t: 'Build blend trees and animation state graph', d: 'Layered blending, 1D/2D blend spaces, state machine — the animation controller.',
+                tasks: ['Define a BlendNode interface: evaluate(Pose& out, float dt) — composable and tree-structured', 'Implement Clip1DBlend: blend between two clips by a float parameter (walk/run blend by speed)', 'Implement Clip2DBlend: blend across a 2D grid of clips (locomotion by velocity X and Y)', 'Implement LayerBlend: blend an upper-body animation on top of a lower-body by joint mask', 'Implement AdditiveBlend: add an additive layer (recoil, breathing) on top of a base pose', 'Build the AnimStateMachine: states contain blend trees, transitions fire on condition + crossfade duration', 'Add AnimController ECS component: holds a state machine instance + float parameter map updated from gameplay'],
+                res: ['Unity Animator documentation (reference for state machine design)'], warn: '',
+                out: 'Character smoothly transitions walk to run to sprint driven by a speed float. Upper body reloads while legs run.'
+            },
+
+            {
+                ph: 3, id: 'p3s4', t: 'Build inverse kinematics', d: 'FABRIK foot planting, look-at IK, hand placement IK.',
+                tasks: ['Implement FABRIK solver: iterative, stable, handles any chain length', 'Implement CCD as an alternative solver for constrained chains', 'Build foot planting: ray cast from each foot to terrain, apply IK to plant the foot at the hit point', 'Add look-at IK: rotate spine and neck joints to aim the head at a target world position', 'Implement hand IK for weapon holding: place hands on weapon grip points using two-bone IK', 'Add a procedural lean system: tilt the spine in the direction of acceleration', 'Run IK as a post-process after the blend tree evaluates — IK modifies the final pose'],
+                res: ['FABRIK paper (Aristidou 2011)', 'Game Anim: Video Game Animation Explained (Jonathan Cooper)'], warn: '',
+                out: 'Character feet plant on uneven terrain. Head tracks enemies. Hands grip weapon handles correctly.'
+            },
+
+            {
+                ph: 3, id: 'p3s5', t: 'Build motion matching', d: 'The system that makes characters feel like GTA6 — continuous mocap database search.',
+                tasks: ['Build the motion database: index every frame in every clip with a feature vector', 'Define the feature vector: foot positions and velocities, hips velocity, 2-point future trajectory', 'Build a KD-tree index over all feature vectors for fast nearest-neighbor search', 'Each frame: compute current character feature vector, search the DB for the closest matching frame', 'Switch to the matching clip and frame if match cost is below threshold and current clip would diverge', 'Implement trajectory prediction: sample future input intent to steer the DB search toward plausible continuations', 'Add cost function weighting: trajectory match matters more than foot position at fast speeds'],
+                res: ['Simon Clavet "Motion Matching and The Road to Next-Gen Animation" GDC 2016', 'Daniel Holden "Learned Motion Matching" SIGGRAPH 2020'],
+                warn: 'Motion matching is only as good as the mocap data. A high-quality densely-sampled database is essential.',
+                out: 'Character movement looks natural at all speeds and directions. No visible pops or animation seams.'
+            },
+
+            {
+                ph: 3, id: 'p3s6', t: 'Build facial animation and blend shapes', d: 'FACS blend shapes, phoneme-driven jaw, procedural breathing.',
+                tasks: ['Define the FACS blend shape set: ~52 action units as morph targets', 'Build a BlendShapeComponent: weights array per AU, evaluated by the skinning compute shader as a second pass', 'Implement a phoneme-to-viseme mapper: map TTS phoneme output to jaw and lip blend shape weights', 'Add eye systems: procedural blink with randomized interval, look-at IK for eyes', 'Add procedural breathing: animated chest and shoulder translation driven by a sine wave', 'Implement emotion states: map emotion to a weighted blend of FACS action units', 'Build an AudioAnalyzer: extract amplitude envelope from speech audio to drive jaw open weight'],
+                res: ['FACS manual reference', 'Apple ARKit face tracking blend shapes (52-shape reference set)'], warn: '',
+                out: 'Character lip-syncs to audio. Eyes blink and track targets. Breathing visible at rest.'
+            },
+
+            {
+                ph: 3, id: 'p3s7', t: 'Build the navmesh generation system', d: 'Runtime navmesh build and streaming for open worlds.',
+                tasks: ['Integrate Recast/Detour (MIT license): Recast builds navmesh, Detour does pathfinding queries', 'Run navmesh baking as an offline asset pipeline step for static geometry', 'Implement incremental re-bake for dynamic obstacles (physics objects, opened doors)', 'Build streaming navmesh tiles: load and unload tiles matching the world streaming cell grid', 'Add off-mesh links: ladders, doors, jump gaps — authored in the world editor as connection volumes', 'Implement multiple agent sizes: human, vehicle, small creature — each with its own navmesh layer', 'Expose a navmesh debug draw toggle showing the colored navmesh overlay in the debug renderer'],
+                res: ['Recast Navigation (recastnavigation/recastnavigation on GitHub)'], warn: '',
+                out: '1,000 NPCs path through a city simultaneously. Navmesh streams with world cells. Dynamic obstacles avoided.'
+            },
+
+            {
+                ph: 3, id: 'p3s8', t: 'Build the AI perception and memory system', d: 'Vision cones, hearing, memory events — what NPCs know and remember.',
+                tasks: ['Define a StimulusEvent: type, world position, intensity, source entity, timestamp', 'Build a PerceptionSystem: each frame, for each agent, evaluate which stimuli it can perceive', 'Implement sight: cone check + range check + line-of-sight raycast — sample-based for performance', 'Implement hearing: radius check with optional wall occlusion using navmesh', 'Implement a MemoryStore per agent: list of perceived stimuli with timestamps, decay confidence over time', 'Add a SuspicionLevel that accumulates from stimuli and drives the GOAP planner', 'Add shared perception: NPCs in a squad can share awareness events'],
+                res: [],
+                warn: 'Running perception for 1,000 NPCs every frame is expensive. Use spatial hashing and job system parallelism.',
+                out: 'NPC spots player when in cone and line of sight. Gunshot attracts NPCs within radius. Memory fades over 30s.'
+            },
+
+            {
+                ph: 3, id: 'p3s9', t: 'Build GOAP and behavior trees', d: 'Goal-Oriented Action Planning — how NPCs decide what to do.',
+                tasks: ['Define WorldState as a typed key-value map: {isArmed: true, playerVisible: true, hasCover: false}', 'Define an Action: preconditions + effects + cost', 'Define a Goal: desired WorldState, priority — NPCs have multiple goals with dynamic priorities', 'Implement the GOAP planner: A* search over the action graph to find the cheapest action sequence', 'Implement Behavior Trees as an alternative controller: sequence, selector, decorator, condition, action leaf nodes', 'Build a hybrid: BTs for high-level flow, GOAP for tactical decisions', 'Add utility scoring for goal selection: evaluate each goal by expected reward times urgency'],
+                res: ['Jeff Orkin "Three States and a Plan" GOAP paper', 'Chris Simpson "Behaviour trees for AI" Gamasutra'], warn: '',
+                out: 'NPC patrols, detects player, finds cover, flanks, calls for backup — all from planner decisions, not scripts.'
+            },
+
+            {
+                ph: 3, id: 'p3s10', t: 'Build the NPC schedule and crowd system', d: 'Daily routines, crowd flow, traffic simulation — the city feels alive.',
+                tasks: ['Define a Schedule: time-ordered list of activities with destination and action type', 'Build a ScheduleSystem: each NPC selects its current activity based on game time, sets a movement goal', 'Implement crowd simulation: Reynolds boids rules plus RVO for collision avoidance', 'Build a traffic system: vehicles follow spline lanes, yield at intersections, respond to player', 'Add LOD for AI: full GOAP for nearby NPCs, simplified scheduling for mid-range, static pose for distant', 'Implement global event propagation: a gunshot triggers crowd panic, NPCs in radius flee', 'Add NPC daily state serialization: save what each NPC was doing when the player saves the game'],
+                res: ['Reynolds "Flocks, Herds, and Schools" 1987', 'RVO2 library'], warn: '',
+                out: '1,000 NPCs follow daily schedules. Crowds flow naturally. Traffic runs without deadlocks. Panic spreads from gunshot.'
+            },
+
+            {
+                ph: 4, id: 'p4s1', t: 'Build the editor shell and UI framework', d: 'The host application for all creator tools — dockable panels, menus, themes.',
+                tasks: ['Integrate Dear ImGui with a docking branch for the editor UI layer', 'Build a docking layout system: panels can be dragged, docked, resized, saved and restored per project', 'Build the main menu bar: File, Edit, View, Tools, Help', 'Build a project system: new project creates directory structure, open project loads asset DB', 'Add a command system: every editor action is a Command with execute() and undo() — Ctrl+Z works everywhere', 'Implement preferences: editor colors, keybindings, font size — persisted to disk', 'Build a notification system: toast messages for save complete, compile errors, import results'],
+                res: ['Dear ImGui (ocornut/imgui on GitHub)', 'ImGui docking branch'],
+                warn: 'Dear ImGui is for the editor only, not the game UI. Build a separate game UI system later.',
+                out: 'Editor opens with dockable panels. Undo/redo works for every operation. Project saves and reopens cleanly.'
+            },
+
+            {
+                ph: 4, id: 'p4s2', t: 'Build the world editor', d: 'Multi-artist live scene authoring — object placement, terrain painting, traffic flow.',
+                tasks: ['Build a scene hierarchy panel: tree view of all entities, drag to reparent, click to select', 'Implement gizmos: translate/rotate/scale handles, mouse-drag to transform', 'Add a scene viewport: render the game world inside an ImGui texture with editor overlays', 'Implement multi-select: Shift+click, marquee select, group transform operations', 'Build object placement tools: drag an asset from the browser into the viewport to place it', 'Add terrain painting tools: height sculpting brush, texture blend painting, foliage scatter brush', 'Implement a live collaboration protocol: editors connect to a session server, changes sync in near real-time'],
+                res: [],
+                warn: 'Live collaboration requires CRDT-style conflict resolution — treat it as a distributed systems problem.',
+                out: 'Two editors can simultaneously place objects in the same scene without conflicts.'
+            },
+
+            {
+                ph: 4, id: 'p4s3', t: 'Build the 3D mesh editor', d: 'Polygon modeling, UV unwrapping, sculpting — geometry creation inside the engine.',
+                tasks: ['Build a half-edge mesh data structure: supports arbitrary polygon meshes with fast edge/face/vertex queries', 'Implement selection modes: vertex, edge, face select', 'Add basic modeling operations: extrude, loop cut, inset, bevel, merge, delete, bridge', 'Implement subdivision surfaces: Catmull-Clark with sharp crease edges', 'Add sculpting mode: radius/strength brushes (smooth, inflate, pinch, crease)', 'Build UV unwrapping: angle-based flattening (ABF), seam marking, UV packing', 'Add boolean operations: union, difference, intersection on closed meshes'],
+                res: ['Blender source (reference)', 'libigl (geometry processing)'],
+                warn: 'The mesh editor alone is a 2-year project. Build MVP (extrude/loop cut/UV) before sculpting.',
+                out: 'A character head can be modeled from a cube, UV unwrapped, and placed in the scene without leaving the editor.'
+            },
+
+            {
+                ph: 4, id: 'p4s4', t: 'Build lightmap UV generation', d: 'Auto-generate non-overlapping lightmap UVs — required before baked lighting.',
+                tasks: ['Implement a lightmap UV unwrapping pass in the asset pipeline: runs after mesh import', 'Use angle-based flattening to generate UV islands with minimal distortion', 'Implement a UV packing algorithm: pack islands into the [0,1] UV square with minimal wasted space', 'Add padding between islands to prevent texel bleeding in the baked lightmap', 'Output the lightmap UV as UV set 1 (UV set 0 is the material UV)', 'Validate packing quality: flag meshes where islands overlap or extend outside the unit square', 'Integrate into CI: every mesh asset gets lightmap UVs generated automatically on check-in'],
+                res: ['xatlas library (lightmap UV generation, MIT license)'],
+                warn: 'Do not hand-author lightmap UVs — it does not scale beyond small scenes.',
+                out: 'Every static mesh in the scene has valid lightmap UVs generated automatically. No overlaps. No bleeding.'
+            },
+
+            {
+                ph: 4, id: 'p4s5', t: 'Build the material and shader editor', d: 'Node-based PBR material authoring with GLSL/HLSL codegen and live preview.',
+                tasks: ['Build a node graph editor in ImGui: nodes with typed input/output pins, bezier connection wires', 'Define built-in node types: Texture Sample, Constant, Math, Fresnel, Normal Map, Output', 'Implement code generation: traverse the node graph, emit GLSL or HLSL from the topology', 'Compile the generated shader and hot-reload it in the preview viewport under 500ms', 'Add a material preview viewport: a sphere/plane/character rendered with the current material', 'Build a material library panel: browse, search, and apply saved materials to scene objects', 'Add a decal material type with depth-aware blending'],
+                res: [], warn: '',
+                out: 'A new material is created by connecting nodes, previewed instantly, and applied to a mesh without restart.'
+            },
+
+            {
+                ph: 4, id: 'p4s6', t: 'Build the rig and animation editor', d: 'Skeleton construction, weight painting, keyframe timeline — in-engine character rigging.',
+                tasks: ['Build a rig editor: visualize skeleton as bone sticks in the viewport, click to select joints', 'Add joint creation tools: click to place joints, drag to parent, name in a hierarchy panel', 'Implement weight painting: select a joint, paint influence weights on the mesh with brush tools', 'Build a keyframe timeline: horizontal time axis, per-joint transform channels, keyframe diamonds, curve editor', 'Add a pose library panel: capture and name poses, apply them to the character for blocking animation', 'Implement a clip export pipeline: bake the timeline to an AnimationClip asset, compress with ACL', 'Add a retargeting tool: map joints from a source skeleton to the character skeleton by name or manual mapping'],
+                res: ['Blender animation system as UX reference'], warn: '',
+                out: 'A character can be rigged, weight painted, keyframed, and exported as an animation clip inside the editor.'
+            },
+
+            {
+                ph: 4, id: 'p4s7', t: 'Build the procedural generation tools', d: 'Terrain sculpting, biome painting, city gen, foliage scatter.',
+                tasks: ['Implement terrain heightmap sculpting: raise/lower/smooth/flatten brushes, hydraulic erosion simulation', 'Add biome painting: paint biome zones, auto-place biome-appropriate foliage', 'Implement foliage scatter: GPU-instanced placement based on painted density maps, slope, and altitude rules', 'Build a city block generator: define road network as splines, extrude blocks, place building prefabs procedurally', 'Add SDF tools: author shapes as SDF operations, combine with union/subtraction/blend', 'Implement road and river spline tools: paint a spline path, auto-generate road mesh, cut river channels into terrain', 'Build a noise library: Perlin, Simplex, Worley, Curl — combinable in a node graph for terrain generation'],
+                res: ['Sebastian Lague "Procedural Terrain Generation" YouTube series'], warn: '',
+                out: 'A 4km² island is generated, sculpted, biome-painted, forested, and road-networked inside the editor.'
+            },
+
+            {
+                ph: 4, id: 'p4s8', t: 'Build the narrative editor', d: 'Cinematic timeline, dialogue branching, localization strings, subtitle authoring.',
+                tasks: ['Build a timeline editor: horizontal time axis, named tracks (Animation, Audio, Camera, Script), drag clip blocks', 'Implement cinematic camera: keyframeable position/rotation/FOV, cuts and blends between cameras', 'Add dialogue branching: node-based graph editor, nodes have speaker + text + condition + response options', 'Build a localization string table: all dialogue text is a string key, translations are per-language value tables', 'Implement subtitle authoring: timing marks on the audio track drive subtitle display in the runtime', 'Add a cutscene preview mode: play the timeline in the viewport with all tracks synchronized', 'Build a scripted trigger system: timeline events fire gameplay callbacks'],
+                res: [], warn: '',
+                out: 'A 2-minute cutscene plays with camera moves, voiced dialogue, subtitles, and a triggered gameplay event.'
+            },
+
+            {
+                ph: 4, id: 'p4s9', t: 'Build the localization runtime', d: 'Font atlas per language, RTL support, pluralisation — completing the localization pipeline.',
+                tasks: ['Build a FontAtlasBuilder: rasterize all glyphs for a language into a texture atlas using FreeType + HarfBuzz', 'Implement a LocalizationManager: load the string table for the active language at startup', 'Add RTL (right-to-left) layout support for Arabic and Hebrew: mirror the text layout and UI elements', 'Implement pluralisation rules: most languages have complex plural forms', 'Add font fallback chains: if a glyph is missing in the primary font, search fallback fonts', 'Build a pseudo-localization mode: replace strings with elongated fake text to expose truncation bugs', 'Integrate into the UI rendering system: all text rendering goes through LocalizationManager'],
+                res: ['FreeType library', 'HarfBuzz (text shaping)', 'Unicode CLDR (pluralisation rules database)'],
+                warn: 'Test RTL early. UI layouts assuming LTR will need mirroring — catch this before UI is fully built.',
+                out: 'Switching language at runtime updates all UI text. Arabic text renders right-to-left with correct shaping.'
+            },
+
+            {
+                ph: 4, id: 'p4s10', t: 'Build the asset versioning and content database', d: 'Content-addressable asset store, dependency graph, diff/merge.',
+                tasks: ['Design a content-addressable asset store: each asset identified by a hash of its content', 'Build an asset database: maps human-readable paths to content hashes, tracks dependencies', 'Implement asset versioning: old versions are kept, allowing rollback to any previous state', 'Add a dependency graph: changing a texture marks all dependent materials as dirty, triggers reprocess', 'Build binary diff/merge for common asset types: textures, meshes', 'Implement large file handling: assets over a threshold stream from a content server rather than git', 'Add an asset import pipeline trigger: checking in a source file auto-triggers the pipeline'],
+                res: ['Git LFS (reference model)', 'Perforce Helix (AAA studio standard — study its model)'], warn: '',
+                out: 'Checking in a new texture auto-imports, compresses, generates mipmaps, and updates all dependent materials.'
+            },
+
+            {
+                ph: 5, id: 'p5s1', t: 'Build the LLM inference engine', d: 'Local GGUF model plus cloud API gateway — streaming tokens into game dialogue.',
+                tasks: ['Integrate llama.cpp as the local inference backend: GGUF model loading, token streaming, KV cache management', 'Build a ModelManager: load/unload models, manage VRAM budget alongside the renderer', 'Implement the cloud API gateway: fallback to an API endpoint when local inference is too slow', 'Build a prompt templating system: compose system prompt + world context + NPC persona + conversation history', 'Implement streaming token output: tokens arrive incrementally and drive TTS and lipsync without waiting for full response', 'Add a response cache: identical prompts return cached responses instantly', 'Build a context compression pipeline: when context window fills, summarize old history and inject the summary'],
+                res: ['llama.cpp (ggerganov/llama.cpp on GitHub)', 'LM Studio (test local models here first)'],
+                warn: 'LLM inference uses significant VRAM. Run on a separate thread and budget VRAM separately from the renderer.',
+                out: 'NPC responds to typed player input with a contextually correct sentence in under 800ms.'
+            },
+
+            {
+                ph: 5, id: 'p5s2', t: 'Build the NPC memory and world state system', d: 'Vector DB retrieval, relationship graph, mood state, story arc tracker.',
+                tasks: ['Build an NPC MemoryStore: memory entries with text, embedding, timestamp, and importance score', 'Integrate a local vector DB (usearch or hnswlib): embed memories, retrieve top-K by cosine similarity', 'Implement importance scoring: dramatic events score higher, decay slower', 'Build a relationship graph: weighted directed graph of NPC-to-entity relationships — trust, fear, affection, debt', 'Add a mood state machine: current mood decays to neutral, events shift it', 'Build a story arc tracker: record which quests and events the player completed', 'Implement AI context snapshot: serialize all memory and relationship state into the save file'],
+                res: ['usearch (unum-cloud/usearch, MIT license)', 'hnswlib (approximate nearest neighbor)'],
+                warn: 'Memory retrieval must complete in under 5ms. Pre-compute embeddings offline where possible.',
+                out: 'NPC remembers the player stole from them 10 hours ago and references it in new dialogue unprompted.'
+            },
+
+            {
+                ph: 5, id: 'p5s3', t: 'Build the TTS and real-time lipsync pipeline', d: 'Streaming TTS from LLM tokens, phoneme extraction, under 400ms end-to-end.',
+                tasks: ['Integrate a streaming TTS model: Kokoro (MIT) or Piper — must accept token stream, not final string', 'Build a phoneme extractor: convert TTS output phoneme timestamps to viseme targets for lipsync', 'Drive FACS jaw and lip blend shapes from the viseme timeline — interpolate between visemes smoothly', 'Implement a lipsync buffer: audio and viseme data produced ahead of playback, sync by audio timestamp', 'Optimize: TTS synthesis starts on the first token — character begins speaking before response completes', 'Add voice character profiles: each NPC has a voice model config (pitch, speed, timbre)', 'Measure end-to-end latency: first user input to first audio sample must be under 400ms'],
+                res: ['Kokoro TTS (hexgrad/Kokoro-82M on HuggingFace)', 'Piper TTS (rhasspy/piper)'],
+                warn: '400ms E2E latency is extremely hard. Achieve 800ms first, then optimize. Fallback to pre-recorded VO if needed.',
+                out: 'NPC speaks generated dialogue with correctly timed lip movement. Latency under 800ms in local inference mode.'
+            },
+
+            {
+                ph: 5, id: 'p5s4', t: 'Build the AI story director', d: 'Dynamic quest generation, consequence tracking, world mutation, tone and pacing control.',
+                tasks: ['Build a quest template system: quests are parameterized templates (escort NPC X to location Y, retrieve item Z)', 'Implement the story director LLM loop: query the model for which quest template fits current world state', 'Build a consequence tracker: player choices write facts to the world state DB', 'Implement world mutation events: consequences alter NPC schedules, faction relations, available quests', 'Add tone and pacing control: track engagement metrics, inject tension events when pacing sags', 'Build a conflict system: NPCs with opposing goals generate natural drama without scripted triggers', 'Implement a narrative bible constraints layer: hard rules the LLM cannot violate'],
+                res: ['Mark Riedl "AI-Based Game Design Patterns" AIIDE 2015'],
+                warn: 'The story director must never contradict authored story content. Authored content always wins over generated.',
+                out: 'Two playthroughs of the same scenario produce meaningfully different quest sequences from player choices.'
+            },
+
+            {
+                ph: 5, id: 'p5s5', t: 'Build the output moderation and safety layer', d: 'Real-time content filter, age-gated modes, audit logging for all AI output.',
+                tasks: ['Build a real-time text classifier: flag content by category (violence, sexual, hate, self-harm) before TTS', 'Implement persona constraints: each NPC has hard topics they will never discuss regardless of prompt', 'Add age-gated mode switching: EDGE_MODE_SAFE restricts all AI output to age-appropriate content', 'Build an audit log: every LLM prompt and response logged with timestamp, NPC ID, and classification result', 'Implement a hard-stop rule system: certain topics trigger an immediate response redirect', 'Add jailbreak detection: classify player input for prompt injection attempts, refuse and log', 'Expose the moderation config as data: game developers tune thresholds per game rating'],
+                res: ['Llama Guard (Meta) for local content classification'],
+                warn: 'Ship with moderation enabled and safe defaults. Opt-in to mature content, never opt-out.',
+                out: 'Prompt injection attempts are detected and deflected. Classification adds under 10ms per response.'
+            },
+
+            {
+                ph: 6, id: 'p6s1', t: 'Build the game UI system', d: 'In-game HUD, menus, inventory — separate from the editor ImGui UI.',
+                tasks: ['Build a retained-mode UI layer: widgets are ECS entities with UITransform + UIElement components', 'Implement flexbox-style layout: rows, columns, anchors, margins, padding', 'Add a style system: CSS-like properties loaded from JSON theme files', 'Implement text rendering: FreeType + HarfBuzz with the localization runtime', 'Add animation: UI widgets animate in/out with easing curves', 'Build input routing: UI captures input events before gameplay when a menu is open', 'Add accessibility: screen reader support, high-contrast mode, scalable font sizes'],
+                res: ['CSS Flexbox spec (layout reference)', 'Yoga layout engine (Facebook, cross-platform flexbox)'], warn: '',
+                out: 'A pause menu opens, renders in all supported languages, and closes with an animated transition.'
+            },
+
+            {
+                ph: 6, id: 'p6s2', t: 'Build the decal and wound system', d: 'Projected decals, deferred decal pass, persistent surface wounds.',
+                tasks: ['Implement deferred decals: render decal volumes as boxes, project material onto GBuffer in a deferred pass', 'Build a decal atlas: pack decal textures into a single atlas to minimize texture binds per draw', 'Implement persistent surface wounds: bullet holes and scorch marks persist on surfaces for the session', 'Add a decal LOD system: reduce resolution and count at distance, fade out beyond max range', 'Build a wound mesh system for characters: swap in damaged mesh LODs based on accumulated damage', 'Implement blood splatter: particle-spawned decals from impact events, physics-velocity-driven direction', 'Add a decal budget manager: cap total active decals, remove oldest when budget is exceeded'],
+                res: [], warn: '',
+                out: 'Bullet holes appear and persist on walls. Blood spatters correctly. 500 simultaneous decals run at 60fps.'
+            },
+
+            {
+                ph: 6, id: 'p6s3', t: 'Build the accessibility layer', d: 'Subtitles, color blind modes, motor accessibility, haptic remapping — required for console cert.',
+                tasks: ['Implement a comprehensive subtitle system: speaker name, text, background opacity, font size — all configurable', 'Add color blind simulation modes: deuteranopia, protanopia, tritanopia — real-time post-process LUT', 'Add color blind assist: recolor critical gameplay elements by shape, not color alone', 'Implement motor accessibility: all actions rebindable, hold-to-activate as alternative to press', 'Add audio description mode: narrate UI elements and key gameplay events for visually impaired players', 'Implement one-handed mode: all actions accessible from one side of the controller', 'Build an accessibility menu: prominent, discoverable from the title screen before any other input'],
+                res: ['Xbox Accessibility Guidelines (XAG)', 'Game Accessibility Guidelines (gameaccessibilityguidelines.com)'],
+                warn: 'Accessibility is a cert requirement for PS5 and Xbox — it is not optional. Start early, not at the end.',
+                out: 'Game passes Xbox Accessibility Guidelines checklist. Subtitles cover all dialogue including ambient NPC speech.'
+            },
+
+            {
+                ph: 6, id: 'p6s4', t: 'Build the save system and cloud sync', d: 'Serialization, save slots, cloud sync, AI context snapshots.',
+                tasks: ['Design the save format: versioned binary blob with version number in header allowing forward migration', 'Implement entity serialization: walk the ECS, serialize all persistable components to the save blob', 'Add AI context serialization: NPC memory stores, relationship graph, story arc state all go into the save', 'Build a save slot manager: list of saves with thumbnails, timestamps, playtime', 'Implement auto-save: configurable interval, triggered by checkpoint events', 'Add cloud save sync: upload to platform cloud storage on save', 'Implement save migration: version N save loads correctly in engine version N+1'],
+                res: [],
+                warn: 'Test save migration from day one by deliberately changing the save format and validating old saves still load.',
+                out: 'Saves round-trip correctly. Cloud sync uploads on save, downloads on fresh install. NPC memory persists.'
+            },
+
+            {
+                ph: 6, id: 'p6s5', t: 'Build the telemetry and crash reporting pipeline', d: 'Metrics, analytics, crash dumps — your eyes into the live game.',
+                tasks: ['Implement a telemetry event system: structured events with schema (player_died, quest_started, session_ended)', 'Add a metrics aggregation layer: batch events locally, flush to server every 60 seconds or on exit', 'Build a crash handler: capture stack trace, minidump, system info, last log lines on unhandled exception', 'Integrate crash reporting upload: send dump and context to a crash server within 60 seconds', 'Build an analytics dashboard: server-side visualization of funnels, heatmaps, retention metrics', 'Implement a session replay system: record player inputs and world events, replay server-side for debugging', 'Add GDPR compliance: all telemetry events respect consent flags, data deletion on request'],
+                res: ['Sentry crash reporting', 'Prometheus + Grafana for self-hosted metrics'],
+                warn: 'Telemetry collection requires explicit consent in GDPR regions. Gate all telemetry on the consent flag.',
+                out: 'Crash reports arrive within 60 seconds of a crash. Funnel analytics show where players quit.'
+            },
+
+            {
+                ph: 6, id: 'p6s6', t: 'GDPR, COPPA, and legal compliance', d: 'Data residency, right to erasure, consent flows, under-18 protections.',
+                tasks: ['Implement a consent flow: explicit opt-in for telemetry, analytics, and AI features — shown at first launch', 'Add data export: players can request a JSON export of all data stored about them', 'Implement right to erasure: deleting an account purges all personal data from servers within 30 days', 'Add COPPA compliance: age gate AI features for users under 13', 'Implement data residency: EU user data stays on EU servers — route by GeoIP at account creation', 'Build an audit trail: every AI prompt and response logged with user ID for safety investigation', 'Retain specialized legal counsel — this list is not legal advice, requirements vary by jurisdiction'],
+                res: ['GDPR text (gdpr.eu)', 'COPPA (ftc.gov)'],
+                warn: 'Non-compliance fines are up to 4% of global annual revenue. Retain a lawyer specializing in game data privacy.',
+                out: 'GDPR data deletion request completes within 30 days. Age gate blocks LLM features for under-13 accounts.'
+            },
+
+            {
+                ph: 6, id: 'p6s7', t: 'Build the online services layer', d: 'Auth, matchmaking, leaderboards, CDN delivery, anti-cheat.',
+                tasks: ['Implement account authentication: OAuth2 with platform SSO (Steam, PSN, Xbox Live) plus email fallback', 'Build a matchmaking service: player pools by skill rating, latency preference, game mode', 'Add leaderboards: ranked score submission with server-side anti-tamper validation', 'Implement CDN patch delivery: delta patching (bsdiff-style) via CloudFront or Fastly', 'Build server-authoritative anti-cheat: game state validated server-side, clients cannot submit impossible inputs', 'Add economy and IAP: virtual currency, item catalog, purchase flow — integrate with platform storefronts', 'Implement crash and error reporting hooks in the online layer'],
+                res: ['Epic Online Services (cross-platform SDK)', 'GameLift (AWS managed game servers)'], warn: '',
+                out: 'Players match in under 30 seconds. Leaderboard rejects server-side invalid score submissions.'
+            },
+
+            {
+                ph: 6, id: 'p6s8', t: 'Console certification and platform compliance', d: 'PS5 and Xbox Series submission — the final gate to ship.',
+                tasks: ['Apply for Sony and Microsoft developer access early — approval takes months', 'Read the Technical Requirements Checklist (TRC) for PS5 and Xbox in full', 'Implement all required system behaviors: suspend/resume, activity feeds, trophy and achievement triggers', 'Pass performance requirements: maintain target framerate, no crashes in a 4-hour continuous play session', 'Implement platform UI requirements: use platform-native save dialogs, notification systems, store pages', 'Submit for first-party review: expect 2–3 revision cycles minimum on first submission', 'Implement platform-specific features: PS5 Game Help, Xbox Activity, platform overlays'],
+                res: ['Sony DevNet (requires approved developer account)', 'ID@Xbox program'],
+                warn: 'Console cert is a 6–18 month process. Start the relationship with Sony and Microsoft during Phase 4, not Phase 6.',
+                out: 'Certificate of Completion received from Sony and Microsoft. Game listed on PS5 and Xbox storefronts.'
+            },
+
+            {
+                ph: 6, id: 'p6s9', t: 'Mobile and WebGPU targets', d: 'Android/iOS builds, WebGPU/WASM, adaptive quality for mobile GPUs.',
+                tasks: ['Add a Vulkan to GLES3 backend path for Android (Mali/Adreno GPUs)', 'Add a Metal backend implementation — your RHI abstraction from Phase 1 makes this manageable', 'Build a WebGPU backend: compile engine core to WASM via Emscripten, use WebGPU for rendering', 'Implement a mobile quality tier: reduced shadow maps, no RT, lower resolution, simpler GI fallback', 'Add touch input support in the HAL: tap, drag, pinch gestures mapped through the action remapping system', 'Implement mobile-specific memory budgets: aggressive streaming and LOD for 2–4GB devices', 'Test on actual devices: Android mid-range (Snapdragon 7xx) and iOS (A14 chip minimum)'],
+                res: ['Emscripten (WASM compilation)', 'Dawn (Google WebGPU implementation, reference)'],
+                warn: 'Mobile is a separate platform with different constraints. Do not assume PC render paths work on mobile.',
+                out: 'Game runs at 30fps on a mid-range Android phone. WebGPU build loads in a browser with no install.'
+            },
+        ];
+
+        let doneSet = new Set(JSON.parse(localStorage.getItem('edge_steps') || '[]'));
+        let curPh = 'all', curQ = '';
+
+        function buildSidebar() {
+            const el = document.getElementById('sidebar');
+            const phases = [...new Set(S.map(s => s.ph))];
+            el.innerHTML = phases.map(ph => `<div class="ph-label" style="color:${PC[ph]}">${PN[ph]}</div>` +
+                S.filter(s => s.ph === ph).map((s, i) => {
+                    const n = S.indexOf(s) + 1;
+                    return `<div class="nav-item" id="nav-${s.id}" onclick="jumpTo('${s.id}')"><span class="nav-num">${n}.</span>${s.t}</div>`;
+                }).join('')).join('');
+        }
+
+        function buildSteps() {
+            const el = document.getElementById('area');
+            el.innerHTML = S.map((s, i) => {
+                const n = i + 1, done = doneSet.has(s.id);
+                const tasksHtml = s.tasks.map(t => `<div class="task">${t}</div>`).join('');
+                const resHtml = s.res.length ? `<div class="sec-title">Key resources</div><div class="res-tags">${s.res.map(r => `<span class="res-tag">${r}</span>`).join('')}</div>` : '';
+                const warnHtml = s.warn ? `<div class="step-warn">${s.warn}</div>` : '';
+                const outHtml = s.out ? `<div class="step-out">${s.out}</div>` : '';
+                return `<div class="step-card${done ? ' done' : ''}" id="card-${s.id}" data-ph="${s.ph}" data-t="${s.t.toLowerCase()}" data-d="${s.d.toLowerCase()}">
+      <div class="step-header" onclick="tog('${s.id}',event)">
+        <div class="num-col">
+          <div class="step-num" style="background:${PC[s.ph]}22;border-color:${PC[s.ph]}44;color:${PC[s.ph]}">${n}</div>
+          <div class="step-check" onclick="markDone('${s.id}',event)">✓</div>
+        </div>
+        <div class="step-meta">
+          <div class="step-ph-tag" style="color:${PC[s.ph]}">${PN[s.ph]}</div>
+          <div class="step-title">${s.t}</div>
+          <div class="step-desc">${s.d}</div>
+        </div>
+        <div class="step-expand">▶</div>
+      </div>
+      <div class="step-body">
+        <div class="sec-title">What to build</div>
+        <div class="tasks">${tasksHtml}</div>
+        ${resHtml}${warnHtml}${outHtml}
+        <button class="done-btn" onclick="markDone('${s.id}',event)">${done ? '↩ Mark incomplete' : '✓ Mark complete'}</button>
+      </div>
+    </div>`;
+            }).join('');
+            updateStats();
+        }
+
+        function tog(id, e) {
+            if (e.target.closest('.step-check,.done-btn')) return;
+            document.getElementById('card-' + id).classList.toggle('open');
+        }
+
+        function markDone(id, e) {
+            e.stopPropagation();
+            const card = document.getElementById('card-' + id);
+            const btn = card.querySelector('.done-btn');
+            if (doneSet.has(id)) { doneSet.delete(id); card.classList.remove('done'); btn.textContent = '✓ Mark complete'; }
+            else { doneSet.add(id); card.classList.add('done'); btn.textContent = '↩ Mark incomplete'; }
+            localStorage.setItem('edge_steps', JSON.stringify([...doneSet]));
+            updateStats();
+        }
+
+        function jumpTo(id) {
+            document.getElementById('card-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('nav-' + id)?.classList.add('active');
+        }
+
+        function filterPh(ph, btn) {
+            curPh = ph;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            applyFilter();
+        }
+
+        function doSearch(v) { curQ = v.toLowerCase(); applyFilter(); }
+
+        function applyFilter() {
+            document.querySelectorAll('.step-card').forEach(c => {
+                const pm = curPh === 'all' || c.dataset.ph === curPh;
+                const sm = !curQ || c.dataset.t.includes(curQ) || c.dataset.d.includes(curQ);
+                c.classList.toggle('hidden', !(pm && sm));
+            });
+        }
+
+        function updateStats() {
+            const total = S.length, done = doneSet.size, pct = Math.round(done / total * 100);
+            document.getElementById('s-total').textContent = total;
+            document.getElementById('s-done').textContent = done;
+            document.getElementById('s-pct').textContent = pct + '%';
+            document.getElementById('prog').style.width = pct + '%';
+            document.querySelectorAll('.nav-item').forEach(n => {
+                const id = n.id.replace('nav-', '');
+                n.style.opacity = doneSet.has(id) ? '0.4' : '1';
+            });
+        }
+
+        buildSidebar(); buildSteps();
+    </script>
+</body>
+
+</html>
