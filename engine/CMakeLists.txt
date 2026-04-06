@@ -9,3 +9,8 @@ target_sources(Engine
         FILES
             Core.h
 )
+
+target_link_libraries(Engine
+    PUBLIC
+        SDL3::SDL3
+)

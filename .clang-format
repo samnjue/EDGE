@@ -1,0 +1,6 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+Standard: c++20
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Empty
+ColumnLimit: 100

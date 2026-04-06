@@ -1,5 +1,7 @@
 #pragma once
 
 namespace edge {
-    void InitializeEDGE();
+    bool InitializeEDGE();
+    void Run();
+    void ShutdownEDGE();
 }

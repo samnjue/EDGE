@@ -12,5 +12,15 @@ else()
     add_compile_options(-Wall -Wextra)
 endif()
 
+include(FetchContent)
+FetchContent_Declare(
+    SDL3
+    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
+    GIT_TAG main
+)
+
+set(SDL_DISABLE_INSTALL ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(SDL3)
+
 add_subdirectory(engine)
 add_subdirectory(game)

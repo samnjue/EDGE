@@ -1,6 +1,90 @@
 engine/CMakeFiles/Engine.dir/Core.cxx.obj: \
  C:\Users\njue\Documents\extreme\ digital\engine\Core.cxx \
  C:\Users\njue\Documents\extreme\ digital\engine\Core.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_stdinc.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_platform_defines.h \
+ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stdarg.h \
+ C:/msys64/ucrt64/include/stdarg.h \
+ C:/msys64/ucrt64/include/_mingw_stdarg.h \
+ C:/msys64/ucrt64/include/vadefs.h C:/msys64/ucrt64/include/_mingw.h \
+ C:/msys64/ucrt64/include/_mingw_mac.h \
+ C:/msys64/ucrt64/include/_mingw_secapi.h \
+ C:/msys64/ucrt64/include/sdks/_mingw_ddk.h \
+ C:/msys64/ucrt64/include/string.h C:/msys64/ucrt64/include/crtdefs.h \
+ C:/msys64/ucrt64/include/corecrt.h \
+ C:/msys64/ucrt64/include/sec_api/string_s.h \
+ C:/msys64/ucrt64/include/wchar.h \
+ C:/msys64/ucrt64/include/corecrt_stdio_config.h \
+ C:/msys64/ucrt64/include/corecrt_wstdlib.h \
+ C:/msys64/ucrt64/include/_mingw_off_t.h \
+ C:/msys64/ucrt64/include/_mingw_stat64.h \
+ C:/msys64/ucrt64/include/swprintf.inl \
+ C:/msys64/ucrt64/include/sec_api/wchar_s.h \
+ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stdint.h \
+ C:/msys64/ucrt64/include/stdint.h \
+ C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stddef.h \
+ C:/msys64/ucrt64/include/stddef.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_begin_code.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_close_code.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_assert.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_asyncio.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_atomic.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_audio.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_endian.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_error.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_mutex.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_thread.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_properties.h \
+ C:/msys64/ucrt64/include/process.h \
+ C:/msys64/ucrt64/include/corecrt_startup.h \
+ C:/msys64/ucrt64/include/sys/types.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_iostream.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_bits.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_blendmode.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_camera.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_pixels.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_surface.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_rect.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_clipboard.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_cpuinfo.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_dialog.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_video.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_dlopennote.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_events.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_gamepad.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_guid.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_joystick.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_power.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_sensor.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_keyboard.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_keycode.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_scancode.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_mouse.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_pen.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_touch.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_filesystem.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_gpu.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_haptic.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_hidapi.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_hints.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_init.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_loadso.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_locale.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_log.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_messagebox.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_metal.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_misc.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_platform.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_process.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_render.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_storage.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_system.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_time.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_timer.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_tray.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_version.h \
+ C:/Users/njue/DOCUME~1/EXTREM~1/build/_deps/sdl3-src/include/SDL3/SDL_oldnames.h \
  C:/msys64/ucrt64/include/c++/14.2.0/iostream \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/requires_hosted.h \
  C:/msys64/ucrt64/include/c++/14.2.0/x86_64-w64-mingw32/bits/c++config.h \
@@ -14,25 +98,12 @@ engine/CMakeFiles/Engine.dir/Core.cxx.obj: \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/memoryfwd.h \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/postypes.h \
  C:/msys64/ucrt64/include/c++/14.2.0/cwchar \
- C:/msys64/ucrt64/include/wchar.h C:/msys64/ucrt64/include/corecrt.h \
- C:/msys64/ucrt64/include/_mingw.h C:/msys64/ucrt64/include/_mingw_mac.h \
- C:/msys64/ucrt64/include/_mingw_secapi.h \
- C:/msys64/ucrt64/include/vadefs.h \
- C:/msys64/ucrt64/include/sdks/_mingw_ddk.h \
- C:/msys64/ucrt64/include/corecrt_stdio_config.h \
- C:/msys64/ucrt64/include/corecrt_wstdlib.h \
- C:/msys64/ucrt64/include/_mingw_off_t.h \
- C:/msys64/ucrt64/include/_mingw_stat64.h \
- C:/msys64/ucrt64/include/swprintf.inl \
- C:/msys64/ucrt64/include/sec_api/wchar_s.h \
  C:/msys64/ucrt64/include/c++/14.2.0/exception \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/exception.h \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/version.h \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/exception_ptr.h \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/exception_defines.h \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/cxxabi_init_exception.h \
- C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/stddef.h \
- C:/msys64/ucrt64/include/stddef.h C:/msys64/ucrt64/include/crtdefs.h \
  C:/msys64/ucrt64/include/c++/14.2.0/typeinfo \
  C:/msys64/ucrt64/include/c++/14.2.0/bits/hash_bytes.h \
  C:/msys64/ucrt64/include/c++/14.2.0/new \
@@ -62,8 +133,6 @@ engine/CMakeFiles/Engine.dir/Core.cxx.obj: \
  C:/msys64/ucrt64/include/c++/14.2.0/x86_64-w64-mingw32/bits/gthr.h \
  C:/msys64/ucrt64/include/c++/14.2.0/x86_64-w64-mingw32/bits/gthr-default.h \
  C:/msys64/ucrt64/include/pthread.h C:/msys64/ucrt64/include/errno.h \
- C:/msys64/ucrt64/include/sys/types.h C:/msys64/ucrt64/include/process.h \
- C:/msys64/ucrt64/include/corecrt_startup.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/limits.h \
  C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/14.2.0/include/syslimits.h \
  C:/msys64/ucrt64/include/limits.h C:/msys64/ucrt64/include/signal.h \

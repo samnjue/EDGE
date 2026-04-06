@@ -1,12 +1,11 @@
 #include "Core.h"
-#include <iostream>
 
-using namespace std;
+int main(int argc, char* argv[]) {
+    if (edge::InitializeEDGE()) {
+        edge::Run(); 
+    }
 
-int main() {
-    cout << "Starting Sandbox Application...\n";
-
-    edge::InitializeEDGE();
-
+    edge::ShutdownEDGE();
+    
     return 0;
 }

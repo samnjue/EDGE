@@ -1,5 +1,10 @@
 C:/Users/njue/Documents/extreme digital/build/CMakeFiles/edit_cache.dir
 C:/Users/njue/Documents/extreme digital/build/CMakeFiles/rebuild_cache.dir
+C:/Users/njue/Documents/extreme digital/build/_deps/sdl3-build/CMakeFiles/SDL3-shared.dir
+C:/Users/njue/Documents/extreme digital/build/_deps/sdl3-build/CMakeFiles/SDL3_test.dir
+C:/Users/njue/Documents/extreme digital/build/_deps/sdl3-build/CMakeFiles/SDL_uclibc.dir
+C:/Users/njue/Documents/extreme digital/build/_deps/sdl3-build/CMakeFiles/edit_cache.dir
+C:/Users/njue/Documents/extreme digital/build/_deps/sdl3-build/CMakeFiles/rebuild_cache.dir
 C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/Engine.dir
 C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/edit_cache.dir
 C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/rebuild_cache.dir
