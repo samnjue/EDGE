@@ -3,3 +3,6 @@ C:/Users/njue/Documents/extreme digital/build/CMakeFiles/rebuild_cache.dir
 C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/Engine.dir
 C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/edit_cache.dir
 C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/rebuild_cache.dir
+C:/Users/njue/Documents/extreme digital/build/game/CMakeFiles/Sandbox.dir
+C:/Users/njue/Documents/extreme digital/build/game/CMakeFiles/edit_cache.dir
+C:/Users/njue/Documents/extreme digital/build/game/CMakeFiles/rebuild_cache.dir

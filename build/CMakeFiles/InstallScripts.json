@@ -2,7 +2,8 @@
 	"InstallScripts" : 
 	[
 		"C:/Users/njue/Documents/extreme digital/build/cmake_install.cmake",
-		"C:/Users/njue/Documents/extreme digital/build/engine/cmake_install.cmake"
+		"C:/Users/njue/Documents/extreme digital/build/engine/cmake_install.cmake",
+		"C:/Users/njue/Documents/extreme digital/build/game/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

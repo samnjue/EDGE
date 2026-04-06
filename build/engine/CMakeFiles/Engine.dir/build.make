@@ -76,15 +76,15 @@ engine/CMakeFiles/Engine.dir/Core.cxx.obj: engine/CMakeFiles/Engine.dir/includes
 engine/CMakeFiles/Engine.dir/Core.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/Core.cxx
 engine/CMakeFiles/Engine.dir/Core.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_1) "Building CXX object engine/CMakeFiles/Engine.dir/Core.cxx.obj"
-	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/Core.cxx.obj -MF CMakeFiles\Engine.dir\Core.cxx.obj.d -o CMakeFiles\Engine.dir\Core.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\Core.cxx"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/Core.cxx.obj -MF CMakeFiles\Engine.dir\Core.cxx.obj.d -o CMakeFiles\Engine.dir\Core.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\Core.cxx"
 
 engine/CMakeFiles/Engine.dir/Core.cxx.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/Core.cxx.i"
-	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\Core.cxx" > CMakeFiles\Engine.dir\Core.cxx.i
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\Core.cxx" > CMakeFiles\Engine.dir\Core.cxx.i
 
 engine/CMakeFiles/Engine.dir/Core.cxx.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/Core.cxx.s"
-	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\Core.cxx" -o CMakeFiles\Engine.dir\Core.cxx.s
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\c++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\Core.cxx" -o CMakeFiles\Engine.dir\Core.cxx.s
 
 # Object files for target Engine
 Engine_OBJECTS = \

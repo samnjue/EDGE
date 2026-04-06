@@ -128,6 +128,19 @@ Engine/fast:
 	$(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/build
 .PHONY : Engine/fast
 
+#=============================================================================
+# Target rules for targets named Sandbox
+
+# Build rule for target.
+Sandbox: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 Sandbox
+.PHONY : Sandbox
+
+# fast build rule for target.
+Sandbox/fast:
+	$(MAKE) $(MAKESILENT) -f game\CMakeFiles\Sandbox.dir\build.make game/CMakeFiles/Sandbox.dir/build
+.PHONY : Sandbox/fast
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -137,6 +150,7 @@ help:
 	@echo ... edit_cache
 	@echo ... rebuild_cache
 	@echo ... Engine
+	@echo ... Sandbox
 .PHONY : help
 
 

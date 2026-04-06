@@ -1,8 +1,0 @@
-[
-{
-  "directory": "C:/Users/njue/Documents/extreme digital/build/engine",
-  "command": "C:\\msys64\\ucrt64\\bin\\g++.exe  @CMakeFiles/Engine.dir/includes_CXX.rsp -g -std=c++20 -Wall -Wextra -o CMakeFiles\\Engine.dir\\Core.cxx.obj -c \"C:\\Users\\njue\\Documents\\extreme digital\\engine\\Core.cxx\"",
-  "file": "C:/Users/njue/Documents/extreme digital/engine/Core.cxx",
-  "output": "engine/CMakeFiles/Engine.dir/Core.cxx.obj"
-}
-]
