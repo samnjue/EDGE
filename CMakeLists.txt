@@ -12,5 +12,5 @@ else()
     add_compile_options(-Wall -Wextra)
 endif()
 
-#add_subdirectory(engine)
+add_subdirectory(engine)
 #add_subdirectory(game)

@@ -1,2 +1,5 @@
 C:/Users/njue/Documents/extreme digital/build/CMakeFiles/edit_cache.dir
 C:/Users/njue/Documents/extreme digital/build/CMakeFiles/rebuild_cache.dir
+C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/Engine.dir
+C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/edit_cache.dir
+C:/Users/njue/Documents/extreme digital/build/engine/CMakeFiles/rebuild_cache.dir
