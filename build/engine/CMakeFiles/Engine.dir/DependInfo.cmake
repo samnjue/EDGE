@@ -9,6 +9,9 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/njue/Documents/extreme digital/engine/Core.cxx" "engine/CMakeFiles/Engine.dir/Core.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/Core.cxx.obj.d"
+  "C:/Users/njue/Documents/extreme digital/engine/core/FileSystem.cxx" "engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj.d"
+  "C:/Users/njue/Documents/extreme digital/engine/core/Log.cxx" "engine/CMakeFiles/Engine.dir/core/Log.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/core/Log.cxx.obj.d"
+  "C:/Users/njue/Documents/extreme digital/engine/core/SDLPlatform.cxx" "engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

@@ -86,18 +86,69 @@ engine/CMakeFiles/Engine.dir/Core.cxx.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/Core.cxx.s"
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\Core.cxx" -o CMakeFiles\Engine.dir\Core.cxx.s
 
+engine/CMakeFiles/Engine.dir/core/Log.cxx.obj: engine/CMakeFiles/Engine.dir/flags.make
+engine/CMakeFiles/Engine.dir/core/Log.cxx.obj: engine/CMakeFiles/Engine.dir/includes_CXX.rsp
+engine/CMakeFiles/Engine.dir/core/Log.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/core/Log.cxx
+engine/CMakeFiles/Engine.dir/core/Log.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object engine/CMakeFiles/Engine.dir/core/Log.cxx.obj"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/core/Log.cxx.obj -MF CMakeFiles\Engine.dir\core\Log.cxx.obj.d -o CMakeFiles\Engine.dir\core\Log.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\core\Log.cxx"
+
+engine/CMakeFiles/Engine.dir/core/Log.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/core/Log.cxx.i"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\core\Log.cxx" > CMakeFiles\Engine.dir\core\Log.cxx.i
+
+engine/CMakeFiles/Engine.dir/core/Log.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/core/Log.cxx.s"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\core\Log.cxx" -o CMakeFiles\Engine.dir\core\Log.cxx.s
+
+engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj: engine/CMakeFiles/Engine.dir/flags.make
+engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj: engine/CMakeFiles/Engine.dir/includes_CXX.rsp
+engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/core/SDLPlatform.cxx
+engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj -MF CMakeFiles\Engine.dir\core\SDLPlatform.cxx.obj.d -o CMakeFiles\Engine.dir\core\SDLPlatform.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\core\SDLPlatform.cxx"
+
+engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/core/SDLPlatform.cxx.i"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\core\SDLPlatform.cxx" > CMakeFiles\Engine.dir\core\SDLPlatform.cxx.i
+
+engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/core/SDLPlatform.cxx.s"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\core\SDLPlatform.cxx" -o CMakeFiles\Engine.dir\core\SDLPlatform.cxx.s
+
+engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj: engine/CMakeFiles/Engine.dir/flags.make
+engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj: engine/CMakeFiles/Engine.dir/includes_CXX.rsp
+engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/core/FileSystem.cxx
+engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj -MF CMakeFiles\Engine.dir\core\FileSystem.cxx.obj.d -o CMakeFiles\Engine.dir\core\FileSystem.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\core\FileSystem.cxx"
+
+engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/core/FileSystem.cxx.i"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\core\FileSystem.cxx" > CMakeFiles\Engine.dir\core\FileSystem.cxx.i
+
+engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/core/FileSystem.cxx.s"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\core\FileSystem.cxx" -o CMakeFiles\Engine.dir\core\FileSystem.cxx.s
+
 # Object files for target Engine
 Engine_OBJECTS = \
-"CMakeFiles/Engine.dir/Core.cxx.obj"
+"CMakeFiles/Engine.dir/Core.cxx.obj" \
+"CMakeFiles/Engine.dir/core/Log.cxx.obj" \
+"CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj" \
+"CMakeFiles/Engine.dir/core/FileSystem.cxx.obj"
 
 # External object files for target Engine
 Engine_EXTERNAL_OBJECTS =
 
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/Core.cxx.obj
+engine/libEngine.a: engine/CMakeFiles/Engine.dir/core/Log.cxx.obj
+engine/libEngine.a: engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj
+engine/libEngine.a: engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/build.make
 engine/libEngine.a: _deps/sdl3-src/src/dynapi/SDL_dynapi.sym
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX static library libEngine.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library libEngine.a"
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && $(CMAKE_COMMAND) -P CMakeFiles\Engine.dir\cmake_clean_target.cmake
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\Engine.dir\link.txt --verbose=$(VERBOSE)
 

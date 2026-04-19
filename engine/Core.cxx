@@ -1,52 +1,63 @@
 #include "Core.h"
-#include <SDL3/SDL.h>
-#include <iostream>
+#include "core/IPlatform.h"
+#include "core/Log.h"
+#include <memory>
 
 using namespace std;
-
 namespace edge {
-    SDL_Window* window = nullptr;
+    unique_ptr<IPlatform> platform;
 
     bool InitializeEDGE() {
-        if (!SDL_Init(SDL_INIT_VIDEO)) {
-            cerr << "SDL could not initialize! SDL_Error: " << SDL_GetError() << "\n";
+        Log::Init();
+
+        platform = IPlatform::Create(); 
+
+        if (!platform->Initialize()) {
+            EDGE_LOG_ERROR("Failed to initialize platform.");
             return false;
         }
 
-        window = SDL_CreateWindow(
-            "EDGE Sandbox", 
-            800, 
-            600, 
-            0
-        );
-
-        if (!window) {
-            cerr << "Window could not be created! SDL_Error: " << SDL_GetError() << "\n";
+        if (!platform->CreateWindow("EDGE Sandbox", 800, 600)) {
+            EDGE_LOG_ERROR("Failed to create window.");
             return false;
         }
 
-        cout << "EDGE Initialized Successfully!\n";
+        EDGE_LOG_INFO("EDGE Initialized Successfully!");
         return true;
     }
 
     void Run() {
         bool isRunning = true;
-        SDL_Event event;
+        Event event;
 
         while (isRunning) {
-            while (SDL_PollEvent(&event)) {
-                if (event.type == SDL_EVENT_QUIT) {
+            while (platform->PollEvent(event)) {
+                if (event.type == EventType::WindowClose) {
+                    EDGE_LOG_INFO("Window close event received.");
                     isRunning = false;
+                }
+                else if (event.type == EventType::KeyDown) {
+                    EDGE_LOG_INFO(string("Key Pressed: ") + to_string(event.keyboard.key));
+                }
+                else if (event.type == EventType::MouseButtonDown) {
+                    EDGE_LOG_INFO(string("Mouse Button Pressed: ") + to_string(event.mouseButton.button));
+                }
+                else if (event.type == EventType::WindowResize) {
+                    EDGE_LOG_INFO(string("Window Resized: ") + 
+                                  to_string(event.windowResize.width) + "x" + 
+                                  to_string(event.windowResize.height));
                 }
             }
         }
     }
 
     void ShutdownEDGE() {
-        if (window) {
-            SDL_DestroyWindow(window);
+        if (platform) {
+            platform.reset();
         }
-        SDL_Quit();
-        cout << "EDGE Shutdown Safely.\n";
+
+        EDGE_LOG_INFO("EDGE Shutdown Safely.");
+
+        Log::Shutdown();
     }
 }

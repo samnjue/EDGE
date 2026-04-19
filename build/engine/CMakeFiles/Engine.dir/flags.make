@@ -6,5 +6,5 @@ CXX_DEFINES =
 
 CXX_INCLUDES = @CMakeFiles/Engine.dir/includes_CXX.rsp
 
-CXX_FLAGS = -std=c++20 -Wall -Wextra
+CXX_FLAGS = -g -std=c++20 -Wall -Wextra
 

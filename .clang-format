@@ -4,3 +4,4 @@ Standard: c++20
 BreakBeforeBraces: Attach
 AllowShortFunctionsOnASingleLine: Empty
 ColumnLimit: 100
+NamespaceIndentation: All

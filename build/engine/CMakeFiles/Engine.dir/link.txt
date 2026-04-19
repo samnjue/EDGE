@@ -1,2 +1,2 @@
-C:\msys64\ucrt64\bin\ar.exe qc libEngine.a CMakeFiles/Engine.dir/Core.cxx.obj
+C:\msys64\ucrt64\bin\ar.exe qc libEngine.a CMakeFiles/Engine.dir/Core.cxx.obj CMakeFiles/Engine.dir/core/Log.cxx.obj CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj CMakeFiles/Engine.dir/core/FileSystem.cxx.obj
 C:\msys64\ucrt64\bin\ranlib.exe libEngine.a

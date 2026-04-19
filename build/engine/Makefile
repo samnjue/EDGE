@@ -154,6 +154,78 @@ Core.cxx.s:
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/Core.cxx.s
 .PHONY : Core.cxx.s
 
+core/FileSystem.obj: core/FileSystem.cxx.obj
+.PHONY : core/FileSystem.obj
+
+# target to build an object file
+core/FileSystem.cxx.obj:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj
+.PHONY : core/FileSystem.cxx.obj
+
+core/FileSystem.i: core/FileSystem.cxx.i
+.PHONY : core/FileSystem.i
+
+# target to preprocess a source file
+core/FileSystem.cxx.i:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.i
+.PHONY : core/FileSystem.cxx.i
+
+core/FileSystem.s: core/FileSystem.cxx.s
+.PHONY : core/FileSystem.s
+
+# target to generate assembly for a file
+core/FileSystem.cxx.s:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.s
+.PHONY : core/FileSystem.cxx.s
+
+core/Log.obj: core/Log.cxx.obj
+.PHONY : core/Log.obj
+
+# target to build an object file
+core/Log.cxx.obj:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/Log.cxx.obj
+.PHONY : core/Log.cxx.obj
+
+core/Log.i: core/Log.cxx.i
+.PHONY : core/Log.i
+
+# target to preprocess a source file
+core/Log.cxx.i:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/Log.cxx.i
+.PHONY : core/Log.cxx.i
+
+core/Log.s: core/Log.cxx.s
+.PHONY : core/Log.s
+
+# target to generate assembly for a file
+core/Log.cxx.s:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/Log.cxx.s
+.PHONY : core/Log.cxx.s
+
+core/SDLPlatform.obj: core/SDLPlatform.cxx.obj
+.PHONY : core/SDLPlatform.obj
+
+# target to build an object file
+core/SDLPlatform.cxx.obj:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj
+.PHONY : core/SDLPlatform.cxx.obj
+
+core/SDLPlatform.i: core/SDLPlatform.cxx.i
+.PHONY : core/SDLPlatform.i
+
+# target to preprocess a source file
+core/SDLPlatform.cxx.i:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.i
+.PHONY : core/SDLPlatform.cxx.i
+
+core/SDLPlatform.s: core/SDLPlatform.cxx.s
+.PHONY : core/SDLPlatform.s
+
+# target to generate assembly for a file
+core/SDLPlatform.cxx.s:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.s
+.PHONY : core/SDLPlatform.cxx.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -166,6 +238,15 @@ help:
 	@echo ... Core.obj
 	@echo ... Core.i
 	@echo ... Core.s
+	@echo ... core/FileSystem.obj
+	@echo ... core/FileSystem.i
+	@echo ... core/FileSystem.s
+	@echo ... core/Log.obj
+	@echo ... core/Log.i
+	@echo ... core/Log.s
+	@echo ... core/SDLPlatform.obj
+	@echo ... core/SDLPlatform.i
+	@echo ... core/SDLPlatform.s
 .PHONY : help
 
 
