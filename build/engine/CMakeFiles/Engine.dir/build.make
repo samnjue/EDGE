@@ -131,12 +131,76 @@ engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/core/FileSystem.cxx.s"
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\core\FileSystem.cxx" -o CMakeFiles\Engine.dir\core\FileSystem.cxx.s
 
+engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/flags.make
+engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/includes_CXX.rsp
+engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/memory/LinearAllocator.cxx
+engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj -MF CMakeFiles\Engine.dir\memory\LinearAllocator.cxx.obj.d -o CMakeFiles\Engine.dir\memory\LinearAllocator.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\memory\LinearAllocator.cxx"
+
+engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.i"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\memory\LinearAllocator.cxx" > CMakeFiles\Engine.dir\memory\LinearAllocator.cxx.i
+
+engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.s"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\memory\LinearAllocator.cxx" -o CMakeFiles\Engine.dir\memory\LinearAllocator.cxx.s
+
+engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/flags.make
+engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/includes_CXX.rsp
+engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/memory/PoolAllocator.cxx
+engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj -MF CMakeFiles\Engine.dir\memory\PoolAllocator.cxx.obj.d -o CMakeFiles\Engine.dir\memory\PoolAllocator.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\memory\PoolAllocator.cxx"
+
+engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.i"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\memory\PoolAllocator.cxx" > CMakeFiles\Engine.dir\memory\PoolAllocator.cxx.i
+
+engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.s"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\memory\PoolAllocator.cxx" -o CMakeFiles\Engine.dir\memory\PoolAllocator.cxx.s
+
+engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/flags.make
+engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/includes_CXX.rsp
+engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/memory/StackAllocator.cxx
+engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj -MF CMakeFiles\Engine.dir\memory\StackAllocator.cxx.obj.d -o CMakeFiles\Engine.dir\memory\StackAllocator.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\memory\StackAllocator.cxx"
+
+engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/memory/StackAllocator.cxx.i"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\memory\StackAllocator.cxx" > CMakeFiles\Engine.dir\memory\StackAllocator.cxx.i
+
+engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/memory/StackAllocator.cxx.s"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\memory\StackAllocator.cxx" -o CMakeFiles\Engine.dir\memory\StackAllocator.cxx.s
+
+engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj: engine/CMakeFiles/Engine.dir/flags.make
+engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj: engine/CMakeFiles/Engine.dir/includes_CXX.rsp
+engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj: C:/Users/njue/Documents/extreme\ digital/engine/memory/MemoryManager.cxx
+engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj: engine/CMakeFiles/Engine.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj -MF CMakeFiles\Engine.dir\memory\MemoryManager.cxx.obj.d -o CMakeFiles\Engine.dir\memory\MemoryManager.cxx.obj -c "C:\Users\njue\Documents\extreme digital\engine\memory\MemoryManager.cxx"
+
+engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/Engine.dir/memory/MemoryManager.cxx.i"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "C:\Users\njue\Documents\extreme digital\engine\memory\MemoryManager.cxx" > CMakeFiles\Engine.dir\memory\MemoryManager.cxx.i
+
+engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/Engine.dir/memory/MemoryManager.cxx.s"
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && C:\msys64\ucrt64\bin\g++.exe $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "C:\Users\njue\Documents\extreme digital\engine\memory\MemoryManager.cxx" -o CMakeFiles\Engine.dir\memory\MemoryManager.cxx.s
+
 # Object files for target Engine
 Engine_OBJECTS = \
 "CMakeFiles/Engine.dir/Core.cxx.obj" \
 "CMakeFiles/Engine.dir/core/Log.cxx.obj" \
 "CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj" \
-"CMakeFiles/Engine.dir/core/FileSystem.cxx.obj"
+"CMakeFiles/Engine.dir/core/FileSystem.cxx.obj" \
+"CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj" \
+"CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj" \
+"CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj" \
+"CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj"
 
 # External object files for target Engine
 Engine_EXTERNAL_OBJECTS =
@@ -145,10 +209,14 @@ engine/libEngine.a: engine/CMakeFiles/Engine.dir/Core.cxx.obj
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/core/Log.cxx.obj
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj
+engine/libEngine.a: engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj
+engine/libEngine.a: engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj
+engine/libEngine.a: engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj
+engine/libEngine.a: engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/build.make
 engine/libEngine.a: _deps/sdl3-src/src/dynapi/SDL_dynapi.sym
 engine/libEngine.a: engine/CMakeFiles/Engine.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library libEngine.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir="C:\Users\njue\Documents\extreme digital\build\CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX static library libEngine.a"
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && $(CMAKE_COMMAND) -P CMakeFiles\Engine.dir\cmake_clean_target.cmake
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build\engine && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles\Engine.dir\link.txt --verbose=$(VERBOSE)
 

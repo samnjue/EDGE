@@ -1,14 +1,52 @@
 #include "Core.h"
 #include "core/IPlatform.h"
 #include "core/Log.h"
+#include "memory/MemoryManager.h"
 #include <memory>
+#include <string>
+
+// Cascading error fixes
+#define WIN32_LEAN_AND_MEAN
+#define NOMINMAX
+#include <windows.h>
+#undef CreateWindow
 
 using namespace std;
+
 namespace edge {
     unique_ptr<IPlatform> platform;
 
     bool InitializeEDGE() {
         Log::Init();
+
+        // Query System RAM
+        MEMORYSTATUSEX memInfo;
+        memInfo.dwLength = sizeof(MEMORYSTATUSEX);
+        GlobalMemoryStatusEx(&memInfo);
+
+        DWORDLONG availableRam = memInfo.ullAvailPhys;
+
+        // Calculate dynamic budget: 25% of available free RAM
+        size_t targetBudget = static_cast<size_t>(availableRam * 0.25);
+
+        // 3. Clamp the budget (Min 256 MB, Max 2 GB)
+        size_t minBudget = 256ULL * 1024 * 1024;  // 256 MB
+        size_t maxBudget = 2048ULL * 1024 * 1024; // 2 GB
+
+        size_t finalBudget = targetBudget;
+        if (finalBudget < minBudget)
+            finalBudget = minBudget;
+        if (finalBudget > maxBudget)
+            finalBudget = maxBudget;
+
+        EDGE_LOG_INFO("Hardware Query: " + to_string(availableRam / (1024 * 1024)) +
+                      " MB available free RAM.");
+
+        // Initialize the Memory Manager with the dynamic budget
+        if (!edge::MemoryManager::Initialize(finalBudget)) {
+            EDGE_LOG_ERROR("Failed to allocate master memory arena.");
+            return false;
+        }
 
         platform = IPlatform::Create(); 
 
@@ -17,7 +55,7 @@ namespace edge {
             return false;
         }
 
-        if (!platform->CreateWindow("EDGE Sandbox", 800, 600)) {
+        if (!platform->CreateWindow("Prototype", 800, 600)) {
             EDGE_LOG_ERROR("Failed to create window.");
             return false;
         }
@@ -48,7 +86,7 @@ namespace edge {
                                   to_string(event.windowResize.height));
                 }
             }
-        }
+        } 
     }
 
     void ShutdownEDGE() {
@@ -57,6 +95,8 @@ namespace edge {
         }
 
         EDGE_LOG_INFO("EDGE Shutdown Safely.");
+
+        edge::MemoryManager::Shutdown();
 
         Log::Shutdown();
     }

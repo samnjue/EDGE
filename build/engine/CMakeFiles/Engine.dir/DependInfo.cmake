@@ -12,6 +12,10 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "C:/Users/njue/Documents/extreme digital/engine/core/FileSystem.cxx" "engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/core/FileSystem.cxx.obj.d"
   "C:/Users/njue/Documents/extreme digital/engine/core/Log.cxx" "engine/CMakeFiles/Engine.dir/core/Log.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/core/Log.cxx.obj.d"
   "C:/Users/njue/Documents/extreme digital/engine/core/SDLPlatform.cxx" "engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.obj.d"
+  "C:/Users/njue/Documents/extreme digital/engine/memory/LinearAllocator.cxx" "engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj.d"
+  "C:/Users/njue/Documents/extreme digital/engine/memory/MemoryManager.cxx" "engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj.d"
+  "C:/Users/njue/Documents/extreme digital/engine/memory/PoolAllocator.cxx" "engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj.d"
+  "C:/Users/njue/Documents/extreme digital/engine/memory/StackAllocator.cxx" "engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj" "gcc" "engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

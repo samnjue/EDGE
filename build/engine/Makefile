@@ -226,6 +226,102 @@ core/SDLPlatform.cxx.s:
 	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/core/SDLPlatform.cxx.s
 .PHONY : core/SDLPlatform.cxx.s
 
+memory/LinearAllocator.obj: memory/LinearAllocator.cxx.obj
+.PHONY : memory/LinearAllocator.obj
+
+# target to build an object file
+memory/LinearAllocator.cxx.obj:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.obj
+.PHONY : memory/LinearAllocator.cxx.obj
+
+memory/LinearAllocator.i: memory/LinearAllocator.cxx.i
+.PHONY : memory/LinearAllocator.i
+
+# target to preprocess a source file
+memory/LinearAllocator.cxx.i:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.i
+.PHONY : memory/LinearAllocator.cxx.i
+
+memory/LinearAllocator.s: memory/LinearAllocator.cxx.s
+.PHONY : memory/LinearAllocator.s
+
+# target to generate assembly for a file
+memory/LinearAllocator.cxx.s:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/LinearAllocator.cxx.s
+.PHONY : memory/LinearAllocator.cxx.s
+
+memory/MemoryManager.obj: memory/MemoryManager.cxx.obj
+.PHONY : memory/MemoryManager.obj
+
+# target to build an object file
+memory/MemoryManager.cxx.obj:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.obj
+.PHONY : memory/MemoryManager.cxx.obj
+
+memory/MemoryManager.i: memory/MemoryManager.cxx.i
+.PHONY : memory/MemoryManager.i
+
+# target to preprocess a source file
+memory/MemoryManager.cxx.i:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.i
+.PHONY : memory/MemoryManager.cxx.i
+
+memory/MemoryManager.s: memory/MemoryManager.cxx.s
+.PHONY : memory/MemoryManager.s
+
+# target to generate assembly for a file
+memory/MemoryManager.cxx.s:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/MemoryManager.cxx.s
+.PHONY : memory/MemoryManager.cxx.s
+
+memory/PoolAllocator.obj: memory/PoolAllocator.cxx.obj
+.PHONY : memory/PoolAllocator.obj
+
+# target to build an object file
+memory/PoolAllocator.cxx.obj:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.obj
+.PHONY : memory/PoolAllocator.cxx.obj
+
+memory/PoolAllocator.i: memory/PoolAllocator.cxx.i
+.PHONY : memory/PoolAllocator.i
+
+# target to preprocess a source file
+memory/PoolAllocator.cxx.i:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.i
+.PHONY : memory/PoolAllocator.cxx.i
+
+memory/PoolAllocator.s: memory/PoolAllocator.cxx.s
+.PHONY : memory/PoolAllocator.s
+
+# target to generate assembly for a file
+memory/PoolAllocator.cxx.s:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/PoolAllocator.cxx.s
+.PHONY : memory/PoolAllocator.cxx.s
+
+memory/StackAllocator.obj: memory/StackAllocator.cxx.obj
+.PHONY : memory/StackAllocator.obj
+
+# target to build an object file
+memory/StackAllocator.cxx.obj:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.obj
+.PHONY : memory/StackAllocator.cxx.obj
+
+memory/StackAllocator.i: memory/StackAllocator.cxx.i
+.PHONY : memory/StackAllocator.i
+
+# target to preprocess a source file
+memory/StackAllocator.cxx.i:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.i
+.PHONY : memory/StackAllocator.cxx.i
+
+memory/StackAllocator.s: memory/StackAllocator.cxx.s
+.PHONY : memory/StackAllocator.s
+
+# target to generate assembly for a file
+memory/StackAllocator.cxx.s:
+	cd /d C:\Users\njue\DOCUME~1\EXTREM~1\build && $(MAKE) $(MAKESILENT) -f engine\CMakeFiles\Engine.dir\build.make engine/CMakeFiles/Engine.dir/memory/StackAllocator.cxx.s
+.PHONY : memory/StackAllocator.cxx.s
+
 # Help Target
 help:
 	@echo The following are some of the valid targets for this Makefile:
@@ -247,6 +343,18 @@ help:
 	@echo ... core/SDLPlatform.obj
 	@echo ... core/SDLPlatform.i
 	@echo ... core/SDLPlatform.s
+	@echo ... memory/LinearAllocator.obj
+	@echo ... memory/LinearAllocator.i
+	@echo ... memory/LinearAllocator.s
+	@echo ... memory/MemoryManager.obj
+	@echo ... memory/MemoryManager.i
+	@echo ... memory/MemoryManager.s
+	@echo ... memory/PoolAllocator.obj
+	@echo ... memory/PoolAllocator.i
+	@echo ... memory/PoolAllocator.s
+	@echo ... memory/StackAllocator.obj
+	@echo ... memory/StackAllocator.i
+	@echo ... memory/StackAllocator.s
 .PHONY : help
 
 

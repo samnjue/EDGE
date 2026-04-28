@@ -31,7 +31,9 @@ namespace edge {
     }
 
     bool SDLPlatform::CreateWindow(string_view title, int width, int height) {
-        m_Window = SDL_CreateWindow(title.data(), width, height, SDL_WINDOW_RESIZABLE);
+        string safeTitle(title);
+
+        m_Window = SDL_CreateWindow(safeTitle.c_str(), width, height, SDL_WINDOW_RESIZABLE);
         
         if (!m_Window) {
             EDGE_LOG_ERROR(string("Window could not be created. SDL_Error: ") + SDL_GetError());
