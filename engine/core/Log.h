@@ -5,21 +5,22 @@
 using namespace std;
 
 namespace edge {
-    enum class LogLevel {
-        Debug,
-        Info,
-        Warn,
-        Error,
-    };
 
-    class Log {
-      public:
-        static void Init();
-        static void Shutdown();
-        static void Print(LogLevel level, string_view message,
-                          const source_location location = source_location::current());
-    };
-}
+enum class LogLevel {
+    Debug,
+    Info,
+    Warn,
+    Error,
+};
+
+class Log {
+  public:
+    static void Init();
+    static void Shutdown();
+    static void Print(LogLevel level, string_view message, const source_location location = source_location::current());
+};
+
+} // namespace edge
 
 #define EDGE_LOG_DEBUG(msg) edge::Log::Print(edge::LogLevel::Debug, msg);
 #define EDGE_LOG_INFO(msg) edge::Log::Print(edge::LogLevel::Info, msg);

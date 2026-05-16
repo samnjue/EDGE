@@ -10,38 +10,39 @@
 #include <vector>
 
 namespace edge {
-    class IAllocator;
 
-    class MemoryManager {
-      public:
-        // Initialize the global memory budget
-        static bool Initialize(size_t globalBudget);
-        static void Shutdown();
+class IAllocator;
 
-        // Subsystems call these to get their share of memory
-        static LinearAllocator *CreateLinearAllocator(std::string_view systemName, size_t size);
-        static PoolAllocator *CreatePoolAllocator(std::string_view systemName, size_t totalSize,
-                                                  size_t chunkSize);
-        static StackAllocator *CreateStackAllocator(std::string_view systemName, size_t size);
+class MemoryManager {
+  public:
+    // Initialize the global memory budget
+    static bool Initialize(size_t globalBudget);
+    static void Shutdown();
 
-        // Debugging
-        static void PrintMemoryStats();
+    // Subsystems call these to get their share of memory
+    static LinearAllocator* CreateLinearAllocator(std::string_view systemName, size_t size);
+    static PoolAllocator* CreatePoolAllocator(std::string_view systemName, size_t totalSize, size_t chunkSize);
+    static StackAllocator* CreateStackAllocator(std::string_view systemName, size_t size);
 
-      private:
-          // Returns a pointer to the master memory block
-        static void* AllocateBlock(std::string_view systemName, size_t size, size_t alignment = 16);
+    // Debugging
+    static void PrintMemoryStats();
 
-        static size_t s_GlobalBudget;
-        static size_t s_TotalAllocated;
+  private:
+    // Returns a pointer to the master memory block
+    static void* AllocateBlock(std::string_view systemName, size_t size, size_t alignment = 16);
 
-        // The Master Block
-        static void *s_GlobalMemory;
-        static size_t s_GlobalOffset;
+    static size_t s_GlobalBudget;
+    static size_t s_TotalAllocated;
 
-        // Track allocations per system
-        static std::unordered_map<std::string, size_t> s_SystemAllocations;
+    // The Master Block
+    static void* s_GlobalMemory;
+    static size_t s_GlobalOffset;
 
-        // Keep track of the allocators for cleanup
-        static std::vector<std::unique_ptr<IAllocator>> s_Allocators;
-    };
+    // Track allocations per system
+    static std::unordered_map<std::string, size_t> s_SystemAllocations;
+
+    // Keep track of the allocators for cleanup
+    static std::vector<std::unique_ptr<IAllocator>> s_Allocators;
+};
+
 } // namespace edge

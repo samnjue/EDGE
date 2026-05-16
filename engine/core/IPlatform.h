@@ -6,24 +6,26 @@
 using namespace std;
 
 namespace edge {
-    class IPlatform {
-      public:
-        virtual ~IPlatform() = default;
 
-        virtual bool Initialize() = 0;
-        virtual void Shutdown() = 0;
+class IPlatform {
+  public:
+    virtual ~IPlatform() = default;
 
-        // Windowing
-        virtual bool CreateWindow(string_view title, int width, int height) = 0;
-        virtual void SwapBuffers() = 0;
+    virtual bool Initialize() = 0;
+    virtual void Shutdown() = 0;
 
-        // Events
-        virtual void PumpEvents() = 0;
-        virtual bool PollEvent(Event &outEvent) = 0;
+    // Windowing
+    virtual bool CreateWindow(string_view title, int width, int height) = 0;
+    virtual void SwapBuffers() = 0;
 
-        // Timing
-        virtual double GetTime() = 0;
+    // Events
+    virtual void PumpEvents() = 0;
+    virtual bool PollEvent(Event& outEvent) = 0;
 
-        static unique_ptr<IPlatform> Create();
-    };
-}
+    // Timing
+    virtual double GetTime() = 0;
+
+    static unique_ptr<IPlatform> Create();
+};
+
+} // namespace edge

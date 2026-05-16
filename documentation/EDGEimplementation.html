@@ -550,16 +550,16 @@
         const PN = { 1: 'Phase 1', 2: 'Phase 2', 3: 'Phase 3', 4: 'Phase 4', 5: 'Phase 5', 6: 'Phase 6' };
         const S = [
             {
-                ph: 1, id: 'p1s1', t: 'Set up the project structure', d: 'C++ project, build system, directory layout, compiler flags.',
-                tasks: ['Choose C++ standard — C++17 minimum, C++20 preferred', 'Set up CMake as your build system — targets all platforms from one config', 'Create top-level directories: engine/, tools/, editor/, game/, third_party/, docs/', 'Configure strict compiler warnings: -Wall -Wextra on GCC/Clang, /W4 on MSVC', 'Set up clang-format for consistent code style from day one', 'Add .gitignore and initialize git — commit after every working change', 'Create a sandbox main.cpp that opens a blank OS window using SDL2 to verify the toolchain'],
-                res: ['CMake docs', 'SDL2', 'cppreference.com'],
-                warn: 'Do not start designing the engine structure. Get a window open. Everything else follows from feedback.',
-                out: 'A blank window opens on screen. Your build compiles clean. Git history has first commit.'
+                ph: 1, id: 'p1s1', t: 'Project Setup', d: 'C++ Project, Build System, Directory Layout, Compiler Flags.',
+                tasks: ['Chose C++ 20 as the CXX Standard.', 'Set up CMake as the build system to target all platforms from one configuration.', 'Created top-level directories: engine/, tools/, editor/, game/, third_party/, docs/', 'Configured strict compiler warnings: -Wall -Wextra on GCC/Clang, /W4 on MSVC.', 'Set up clang-format for consistent formatting across the growing codebase.', 'Added a .gitignore and initialize git for version control.', 'Created a sandbox main.cxx (game) that opens a blank OS window using SDL2 to verify the toolchain.'],
+                res: ['CMake Docs', 'SDL2', 'cppreference.com'],
+                warn: 'Do not design the engine structure at this step, get the window open and everything else flows from here.',
+                out: 'A blank window opens on screen, the build compiles cleanly and Git history has first commit.'
             },
 
             {
-                ph: 1, id: 'p1s2', t: 'Build the platform HAL — OS and windowing', d: 'Abstract away the OS so no engine code ever calls Win32/Cocoa/Xlib directly.',
-                tasks: ['Define a Platform interface: createWindow(), pollEvents(), swapBuffers(), getTime()', 'Implement for Windows (Win32), Linux (Xlib/Wayland), macOS (Cocoa via Objective-C++)', 'Handle window resize, focus, close events through an event queue — not callbacks', 'Expose a monotonic high-resolution timer per platform', 'Abstract file I/O: readFile(), writeFile(), fileExists(), listDirectory()', 'Build a logging system: log levels DEBUG/INFO/WARN/ERROR, timestamps, file output', 'Wrap all platform calls in an IPlatform interface — game code only calls the interface'],
+                ph: 1, id: 'p1s2', t: 'Platform Hardware Abstraction Layer', d: 'Abstracted away the OS so no engine code ever has to call Win32/Cocoa/Xlib directly.',
+                tasks: ['Defined a Platform Interface: createWindow(), pollEvents(), swapBuffers(), getTime()', 'Implemented this for Windows (Win32).', 'Next is for Linux (Xlib/Wayland), macOS (Cocoa via Objective-C++)', 'Handled window resize, focus, close events through an event queue.', 'Expose a monotonic high-resolution timer per platform', 'Abstract file I/O: readFile(), writeFile(), fileExists(), listDirectory()', 'Build a logging system: log levels DEBUG/INFO/WARN/ERROR, timestamps, file output', 'Wrap all platform calls in an IPlatform interface — game code only calls the interface'],
                 res: ['Handmade Hero EP 1–21 (Win32 platform layer)', 'SDL2 source as reference'],
                 warn: 'Resist using SDL2 as your permanent HAL. Use it only for learning. EDGE needs its own HAL for futureproofing.',
                 out: 'Window opens on all target desktop OSes from the same codebase. File I/O and logging work.'
@@ -1038,7 +1038,7 @@
         <div class="step-expand">▶</div>
       </div>
       <div class="step-body">
-        <div class="sec-title">What to build</div>
+        <div class="sec-title">MILESTONES</div>
         <div class="tasks">${tasksHtml}</div>
         ${resHtml}${warnHtml}${outHtml}
         <button class="done-btn" onclick="markDone('${s.id}',event)">${done ? '↩ Mark incomplete' : '✓ Mark complete'}</button>

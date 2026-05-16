@@ -1,7 +1,19 @@
 BasedOnStyle: LLVM
+Language: Cpp
+
+# Engine Preferences
 IndentWidth: 4
-Standard: c++20
+ColumnLimit: 120
+UseTab: Never
+
+# Bracing Style
 BreakBeforeBraces: Attach
-AllowShortFunctionsOnASingleLine: Empty
-ColumnLimit: 100
-NamespaceIndentation: All
+NamespaceIndentation: None
+
+# Math-friendly tweaks
+AllowShortBlocksOnASingleLine: true
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+
+# Clean pointer alignment
+PointerAlignment: Left

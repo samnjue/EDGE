@@ -6,23 +6,25 @@ using namespace std;
 struct SDL_Window;
 
 namespace edge {
-    class SDLPlatform : public IPlatform {
-      public:
-        SDLPlatform();
-        ~SDLPlatform() override;
 
-        bool Initialize() override;
-        void Shutdown() override;
+class SDLPlatform : public IPlatform {
+  public:
+    SDLPlatform();
+    ~SDLPlatform() override;
 
-        bool CreateWindow(string_view title, int width, int height) override;
-        void SwapBuffers() override;
+    bool Initialize() override;
+    void Shutdown() override;
 
-        void PumpEvents() override;
-        bool PollEvent(Event &outEvent) override;
+    bool CreateWindow(string_view title, int width, int height) override;
+    void SwapBuffers() override;
 
-        double GetTime() override;
+    void PumpEvents() override;
+    bool PollEvent(Event& outEvent) override;
 
-      private:
-        SDL_Window *m_Window;
-    };
-}
+    double GetTime() override;
+
+  private:
+    SDL_Window* m_Window;
+};
+
+} // namespace edge

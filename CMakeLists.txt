@@ -1,16 +1,11 @@
 cmake_minimum_required(VERSION 3.23)
-
 project(EDGE VERSION 0.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-if(MSVC)
-    add_compile_options(/W4)
-else()
-    add_compile_options(-Wall -Wextra)
-endif()
+add_compile_definitions(NOMINMAX)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -18,9 +13,14 @@ FetchContent_Declare(
     GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
     GIT_TAG main
 )
-
 set(SDL_DISABLE_INSTALL ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(SDL3)
 
 add_subdirectory(engine)
 add_subdirectory(game)
+
+add_executable(MathTests tests/MathTests.cxx)
+
+target_link_libraries(MathTests PRIVATE Engine)
+
+target_include_directories(MathTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
