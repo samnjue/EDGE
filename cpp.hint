@@ -1,0 +1,4 @@
+#define EDGE_LOG_DEBUG(msg)
+#define EDGE_LOG_INFO(msg)
+#define EDGE_LOG_WARN(msg)
+#define EDGE_LOG_ERROR(msg)

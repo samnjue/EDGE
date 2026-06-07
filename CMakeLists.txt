@@ -20,7 +20,18 @@ add_subdirectory(engine)
 add_subdirectory(game)
 
 add_executable(MathTests tests/MathTests.cxx)
-
 target_link_libraries(MathTests PRIVATE Engine)
-
 target_include_directories(MathTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_executable(JobSystemTests tests/JobSystemTests.cxx)
+target_link_libraries(JobSystemTests PRIVATE Engine)
+target_include_directories(JobSystemTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+
+add_custom_command(TARGET JobSystemTests POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_if_different
+    $<TARGET_RUNTIME_DLLS:JobSystemTests>
+    $<TARGET_FILE_DIR:JobSystemTests>
+    COMMAND_EXPAND_LISTS
+)
+
+add_compile_options($<$<<CXX_COMPILER_ID:MSVC>:/wd4324>)

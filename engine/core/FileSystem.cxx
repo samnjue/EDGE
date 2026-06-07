@@ -20,7 +20,7 @@ string FileSystem::ReadTextFile(string_view path) {
         return "";
     }
 
-    ifstream file(path.data(), ios::in | ios::binary);
+    ifstream file(string(path), ios::in | ios::binary);
     if (!file) {
         EDGE_LOG_ERROR(string("Failed to open file for reading: ") + string(path));
         return "";
@@ -32,7 +32,7 @@ string FileSystem::ReadTextFile(string_view path) {
 }
 
 bool FileSystem::WriteTextFile(string_view path, string_view content) {
-    ofstream file(path.data(), ios::out | ios::trunc);
+    ofstream file(string(path), ios::out | ios::trunc);
     if (!file) {
         EDGE_LOG_ERROR(string("Failed to open file for writing: ") + string(path));
         return false;

@@ -1,4 +1,5 @@
 #pragma once
+#include <cmath>
 #include "Mat4.h"
 #include "Vec3.h"
 
@@ -7,8 +8,15 @@ namespace edge::math {
 struct Ray {
     Vec3 origin;
     Vec3 direction;
+    Vec3 invDirection;
 
-    Ray(const Vec3& orig, const Vec3& dir) : origin(orig), direction(dir.Normalize()) {}
+    Ray(const Vec3& orig, const Vec3& dir) : origin(orig), direction(dir.Normalize()) {
+        float invX = std::abs(direction.x) < 1e-6f ? 1e6f : 1.0f / direction.x;
+        float invY = std::abs(direction.y) < 1e-6f ? 1e6f : 1.0f / direction.y;
+        float invZ = std::abs(direction.z) < 1e-6f ? 1e6f : 1.0f / direction.z;
+
+        invDirection = Vec3(invX, invY, invZ);
+    }
 };
 
 struct alignas(16) AABB {

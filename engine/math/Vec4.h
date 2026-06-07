@@ -34,7 +34,7 @@ struct alignas(16) Vec4 {
     Vec4(float32x4_t reg) : simd(reg) {}
 #endif
 
-    // Core Operations (keep in .cxx unless you want header-only)
+    // Core Operations
     static float Dot(const Vec4& a, const Vec4& b);
     Vec4 Normalize() const;
     float Length() const;

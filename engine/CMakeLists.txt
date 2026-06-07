@@ -1,9 +1,8 @@
 add_library(Engine)
 
 if(MSVC)
-    # Use /W4 for your code, and disable the nameless struct warning
     target_compile_options(Engine PRIVATE /W4 /wd4201)
-    # Ensure the compiler knows we want SSE2/AVX instructions enabled
+    # Telling the compiler to enable SSE2/AVX instructions
     target_compile_options(Engine PRIVATE /arch:AVX2) 
 else()
     target_compile_options(Engine PRIVATE -Wall -Wextra)
@@ -34,6 +33,8 @@ target_sources(Engine
         math/Geometry.cxx
         math/Frustum.cxx
         math/Spline.cxx
+        job/WorkStealingQueue.cxx
+        job/JobSystem.cxx
     PUBLIC
         FILE_SET HEADERS
         BASE_DIRS .
@@ -58,7 +59,10 @@ target_sources(Engine
             math/Geometry.h
             math/Frustum.h
             math/Spline.h
- )
+            job/Job.h
+            job/WorkStealingQueue.h
+            job/JobSystem.h
+)
 
 target_link_libraries(Engine
     PUBLIC

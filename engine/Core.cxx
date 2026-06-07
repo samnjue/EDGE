@@ -2,6 +2,7 @@
 #include "core/IPlatform.h"
 #include "core/Log.h"
 #include "memory/MemoryManager.h"
+#include "job/JobSystem.h"
 #include <memory>
 #include <string>
 
@@ -48,6 +49,11 @@ bool InitializeEDGE() {
         return false;
     }
 
+    if (!edge::job::JobSystem::Initialize()) {
+        EDGE_LOG_ERROR("Failed to initialize Job System.");
+        return false;
+    }
+
     platform = IPlatform::Create();
 
     if (!platform->Initialize()) {
@@ -89,6 +95,8 @@ void ShutdownEDGE() {
     if (platform) { platform.reset(); }
 
     EDGE_LOG_INFO("EDGE Shutdown Safely.");
+
+    edge::job::JobSystem::Shutdown();
 
     edge::MemoryManager::Shutdown();
 

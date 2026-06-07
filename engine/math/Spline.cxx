@@ -35,13 +35,14 @@ Vec3 Spline::CatmullRom(const Vec3& p0, const Vec3& p1, const Vec3& p2, const Ve
     float tt = t * t;
     float ttt = tt * t;
 
-    Vec3 v0 = p1 * 2.0f;
-    Vec3 v1 = p2 - p0;
-    Vec3 v2 = (p0 * 2.0f) - (p1 * 5.0f) + (p2 * 4.0f) - p3;
-    Vec3 v3 = (p1 * 3.0f) - p0 - (p2 * 3.0f) + p3;
+    float w0 = -0.5f * ttt + tt - 0.5f * t;
+    float w1 = 1.5f * ttt - 2.5f * tt + 1.0f;
+    float w2 = -1.5f * ttt + 2.0f * tt + 0.5f * t;
+    float w3 = 0.5f * ttt - 0.5f * tt;
 
-    return (v0 + (v1 * t) + (v2 * tt) + (v3 * ttt)) * 0.5f;
+    return (p0 * w0) + (p1 * w1) + (p2 * w2) + (p3 * w3);
 }
+
 
 // Catmull-Rom Tangent
 // 0.5 * [(p2-p0) + 2(2p0-5p1+4p2-p3)t + 3(-p0+3p1-3p2+p3)t^2]
@@ -50,11 +51,13 @@ Vec3 Spline::CatmullRomTangent(const Vec3& p0, const Vec3& p1, const Vec3& p2, c
 
     float tt = t * t;
 
-    Vec3 v1 = p2 - p0;
-    Vec3 v2 = ((p0 * 2.0f) - (p1 * 5.0f) + (p2 * 4.0f) - p3) * (2.0f * t);
-    Vec3 v3 = ((p1 * 3.0f) - p0 - (p2 * 3.0f) + p3) * (3.0f * tt);
+    float w0 = -1.5f * tt + 2.0f * t - 0.5f;
+    float w1 = 4.5f * tt - 5.0f * t;
+    float w2 = -4.5f * tt + 4.0f * t + 0.5f;
+    float w3 = 1.5f * tt - 1.0f * t;
 
-    return (v1 + v2 + v3) * 0.5f;
+    return (p0 * w0) + (p1 * w1) + (p2 * w2) + (p3 * w3);
 }
+
 
 } // namespace edge::math
