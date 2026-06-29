@@ -18,6 +18,9 @@ class IPlatform {
     virtual bool CreateWindow(string_view title, int width, int height) = 0;
     virtual void SwapBuffers() = 0;
 
+    // Native window handle for RHI surface creation
+    virtual void* GetNativeWindowHandle() = 0;
+
     // Events
     virtual void PumpEvents() = 0;
     virtual bool PollEvent(Event& outEvent) = 0;

@@ -1,5 +1,5 @@
 #include "WorkStealingQueue.h"
-#include "../core/Log.h"
+#include "core/Log.h"
 
 namespace edge::job {
 

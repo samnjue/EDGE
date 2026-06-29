@@ -1,5 +1,5 @@
 #include "JobSystem.h"
-#include "../core/Log.h"
+#include "core/Log.h"
 #include <algorithm>
 #include <chrono>
 #include <random>

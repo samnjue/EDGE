@@ -1,6 +1,6 @@
-#include "../engine/math/Mat4.h"
-#include "../engine/math/Quaternion.h"
-#include "../engine/math/Vec4.h"
+#include "math/Mat4.h"
+#include "math/Quaternion.h"
+#include "math/Vec4.h"
 #include <chrono>
 #include <cmath>
 #include <iostream>

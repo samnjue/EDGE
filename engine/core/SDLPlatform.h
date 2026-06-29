@@ -18,6 +18,8 @@ class SDLPlatform : public IPlatform {
     bool CreateWindow(string_view title, int width, int height) override;
     void SwapBuffers() override;
 
+    void* GetNativeWindowHandle() override { return m_Window; };
+
     void PumpEvents() override;
     bool PollEvent(Event& outEvent) override;
 

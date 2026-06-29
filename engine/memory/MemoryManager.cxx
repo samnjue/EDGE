@@ -1,5 +1,5 @@
 #include "MemoryManager.h"
-#include "../core/Log.h"
+#include "core/Log.h"
 #include <cstdlib>
 #include <iomanip>
 #include <sstream>

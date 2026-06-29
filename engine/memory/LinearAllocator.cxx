@@ -1,5 +1,5 @@
 #include "LinearAllocator.h"
-#include "../core/Log.h"
+#include "core/Log.h"
 
 namespace edge {
 

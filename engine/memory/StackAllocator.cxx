@@ -1,5 +1,5 @@
 #include "StackAllocator.h"
-#include "../core/Log.h"
+#include "core/Log.h"
 #include <cstdlib>
 
 namespace edge {

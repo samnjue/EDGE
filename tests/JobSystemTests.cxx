@@ -1,7 +1,7 @@
-#include "../engine/Core.h"
-#include "../engine/core/Log.h"
-#include "../engine/job/Job.h"
-#include "../engine/job/JobSystem.h"
+#include "engine/Core.h"
+#include "core/Log.h"
+#include "job/Job.h"
+#include "job/JobSystem.h"
 #include <algorithm>
 #include <atomic>
 #include <cassert>

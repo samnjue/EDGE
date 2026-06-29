@@ -28,7 +28,27 @@
       "displayName": "x64 Release",
       "inherits": "windows-base",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release" 
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "opengl-debug",
+      "hidden": false,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "EDGE_RHI_BACKEND": "OPENGL"
+      }
+    },
+    {
+      "name": "vulkan-debug",
+      "hidden": false,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "EDGE_RHI_BACKEND": "VULKAN"
       }
     }
   ]

@@ -1,5 +1,5 @@
 #include "PoolAllocator.h"
-#include "../core/Log.h"
+#include "core/Log.h"
 #include <algorithm>
 
 namespace edge {
